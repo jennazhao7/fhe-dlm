@@ -243,6 +243,8 @@ numpy circuit against torch. A dry run on the CPU toy ring needs the libcuda stu
 
 ## 8. What stands between us and a working FHE-DLM model (priority order)
 
+**2026-11-28 run.** At 256 tokens in plaintext, the MDLM teacher and both students missed the matched-diversity quality threshold at every tested budget below AR's 153.2 calls. Case Z tested the teacher through 256 calls. Screen a stronger teacher first. See [results](results/report_2026-11-29/RESULTS.md) and [HANDOFF §13](HANDOFF.md#13-matched-diversity-plaintext-decoding-at-256-tokens-2026-11-28) for the ratios and the historical-validation caveat.
+
 1. **Hardware.** Two of the four cards hang (§5). Nothing fully encrypted can run until CRC fixes
    them. The user handles this; recheck with `cluster/job_gpu_check.sh`.
 2. **L = 256** (the real target; at L = 64 even the plaintext model's unconditional samples are

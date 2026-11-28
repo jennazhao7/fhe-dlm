@@ -1,0 +1,154 @@
+{
+  "gate": "G0",
+  "status": "harness not validated against prior runs",
+  "settings": {
+    "g0fixed": {
+      "ppl": 224.7130237659103,
+      "job": "1832781",
+      "n": 64,
+      "args": {
+        "arm": "teacher",
+        "checkpoint": null,
+        "sampler": "fixedk",
+        "steps": 32,
+        "draft": 0,
+        "top_p": 1.0,
+        "temp": 1.0,
+        "n": 64,
+        "seed": 11,
+        "batch": 64,
+        "repro": true,
+        "legacy": false
+      }
+    },
+    "g0fixed_historical": {
+      "ppl": 150.79826469458897,
+      "job": "1832790",
+      "n": 64,
+      "args": {
+        "arm": "teacher",
+        "checkpoint": null,
+        "sampler": "fixedk",
+        "steps": 32,
+        "draft": 0,
+        "top_p": 1.0,
+        "temp": 1.0,
+        "n": 64,
+        "seed": 11,
+        "batch": 64,
+        "repro": true,
+        "legacy": true
+      }
+    },
+    "g0fixed_retest": {
+      "ppl": 177.63490761439343,
+      "job": "1832790",
+      "n": 64,
+      "args": {
+        "arm": "teacher",
+        "checkpoint": null,
+        "sampler": "fixedk",
+        "steps": 32,
+        "draft": 0,
+        "top_p": 1.0,
+        "temp": 1.0,
+        "n": 64,
+        "seed": 11,
+        "batch": 64,
+        "repro": true,
+        "legacy": false
+      }
+    },
+    "g0late": {
+      "ppl": 1001.8180791705615,
+      "job": "1832782",
+      "n": 64,
+      "args": {
+        "arm": "student_late",
+        "checkpoint": null,
+        "sampler": "ancestral",
+        "steps": 32,
+        "draft": 0,
+        "top_p": 1.0,
+        "temp": 1.0,
+        "n": 64,
+        "seed": 1100,
+        "batch": 8,
+        "repro": true,
+        "legacy": false
+      }
+    },
+    "g0plain": {
+      "ppl": 23.38625156022542,
+      "job": "1832781",
+      "n": 64,
+      "args": {
+        "arm": "ar_plain",
+        "checkpoint": null,
+        "sampler": "ar_plain",
+        "steps": 0,
+        "draft": 0,
+        "top_p": 0.9,
+        "temp": 1.0,
+        "n": 64,
+        "seed": 5300,
+        "batch": 16,
+        "repro": false,
+        "legacy": false
+      }
+    },
+    "g0spec": {
+      "ppl": 25.312769635643527,
+      "job": "1832782",
+      "n": 64,
+      "args": {
+        "arm": "ar_spec",
+        "checkpoint": null,
+        "sampler": "ar_spec",
+        "steps": 0,
+        "draft": 4,
+        "top_p": 0.9,
+        "temp": 1.0,
+        "n": 64,
+        "seed": 5400,
+        "batch": 16,
+        "repro": false,
+        "legacy": false
+      }
+    },
+    "g0teacher": {
+      "ppl": 229.04243011112595,
+      "job": "1832781",
+      "n": 64,
+      "args": {
+        "arm": "teacher",
+        "checkpoint": null,
+        "sampler": "ancestral",
+        "steps": 32,
+        "draft": 0,
+        "top_p": 1.0,
+        "temp": 1.0,
+        "n": 64,
+        "seed": 1100,
+        "batch": 8,
+        "repro": true,
+        "legacy": false
+      }
+    }
+  },
+  "bootstrap_spec_to_plain_95": [
+    0.864,
+    1.348
+  ],
+  "identical_draft": {
+    "top_p": [
+      1,
+      0.95,
+      0.9
+    ],
+    "accepted_blocks_per_setting": 96,
+    "proposals_per_block": 3,
+    "rejected": 0
+  },
+  "reason": "The pinned fixed-k retest missed its tolerance. The unpinned diagnostic recovered the native fixed-k behavior. Both ancestral checks passed."
+}

@@ -1263,3 +1263,13 @@ settings as job 1768812 (`--batch-enc 4`, full NTT):
 - Speed: matvecs run at 13–15 towers where 9–11 would do; the head and the
   embedding are 100 of the 220 blocks.
 - `fides_vm` holds the secret key (client and server in one process).
+
+## 13. Matched-diversity plaintext decoding at 256 tokens (2026-11-28)
+
+**Case Z.** The teacher missed the quality match even at 256 calls. This model pair does not support the rounds claim. At 33 calls, the teacher's entropy-matched PPL ratio to speculative AR was 8.29 [6.73, 10.19]. The late-KD student's ratio was 21.14 [16.81, 26.10]. Late-state distillation closed 25.2 [3.2, 44.4]% of the original log-PPL gap to the teacher and 9.4 [1.1, 17.4]% of the gap to AR. Brackets give 95% bootstrap intervals.
+
+At 256 calls the teacher reached R = 12.56 [9.89, 15.08] (MISS). The grid did not bracket R = 1.10. A crossover and its 95% CI cannot be estimated from the point curve. 0.0% of bootstrap draws bracketed a crossing. Draft-4 AR used 153.2 [150.3, 156.2] verifier calls at the primary entropy of 4.701 nats. Case Z ended without additional training. Screen a stronger plaintext teacher at the same diversity before another student conversion.
+
+The harness did not pass the historical fixed-k reproduction check with the required first-token pin. Compare models within this run. G0 jobs were 1832781, 1832782 and 1832790. The base-grid jobs were 1832810 and 1832806. The overlap jobs were 1833149 and 1833150. Case Z jobs were 1833159, 1833161, 1833509, 1833526. All GPU jobs ran on the two named working cards in the Jung queue.
+
+Use [the results and caveats](results/report_2026-11-29/RESULTS.md), [tables](results/report_2026-11-29/tables.md), [slide outline](results/report_2026-11-29/SLIDES_OUTLINE.md), [sequence data and analysis](results/plain/decode_grid_1832810_1832806/) and [gate log](DECISIONS.md). Run `scripts/decode_grid.py` on a GPU for generation. Run `python scripts/summarize_decode_grid.py results/plain/decode_grid_1832810_1832806/raw summary.json` to reproduce the matched analysis.
