@@ -1,0 +1,24 @@
+[
+  {
+    "input_pad": 0,
+    "branch_error": 9.222186376707632e-06,
+    "gate_error": 6.288034277939608e-05,
+    "chain_error": 0.04594231363791719,
+    "refreshed_error": 7.059689415164891e-05
+  },
+  {
+    "input_pad": 256,
+    "branch_error": 9.235842961079078e-06,
+    "gate_error": 6.283538912860864e-05,
+    "chain_error": 0.04594231036660704,
+    "refreshed_error": 7.05846598233492e-05
+  },
+  {
+    "input_pad": 256,
+    "fold_bias": true,
+    "branch_error": 9.570154718893616e-06,
+    "gate_error": 6.290843786007898e-05,
+    "chain_error": 0.00013535841082691535,
+    "refreshed_error": 7.040522757018317e-05
+  }
+]

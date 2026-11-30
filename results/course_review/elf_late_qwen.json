@@ -1,0 +1,806 @@
+{
+ "judge": "qwen",
+ "precision": "float16",
+ "sequences": [
+  {
+   "seed": 1901,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 953,
+   "nll": 2.921037435531616,
+   "entropy": 5.177452350938816,
+   "rep4": 0.06834910620399581,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1901,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 958,
+   "nll": 2.919877767562866,
+   "entropy": 5.162306004325135,
+   "rep4": 0.07008368200836823,
+   "relative_final_rms": 0.3097759187221527,
+   "agreement": 0.8778103616813294
+  },
+  {
+   "seed": 1902,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 911,
+   "nll": 2.5653669834136963,
+   "entropy": 4.833975741414232,
+   "rep4": 0.09790979097909791,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1902,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 913,
+   "nll": 2.5871286392211914,
+   "entropy": 4.8411110501436045,
+   "rep4": 0.0944017563117453,
+   "relative_final_rms": 0.20787854492664337,
+   "agreement": 0.9471624266144814
+  },
+  {
+   "seed": 1903,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 925,
+   "nll": 3.07315993309021,
+   "entropy": 5.191885807441271,
+   "rep4": 0.057421451787649014,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1903,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 924,
+   "nll": 3.0437798500061035,
+   "entropy": 5.162677575285608,
+   "rep4": 0.061822125813449036,
+   "relative_final_rms": 0.25449198484420776,
+   "agreement": 0.9042033235581622
+  },
+  {
+   "seed": 1904,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 932,
+   "nll": 2.8372139930725098,
+   "entropy": 5.232362761215221,
+   "rep4": 0.02580645161290318,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1904,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 929,
+   "nll": 2.8831052780151367,
+   "entropy": 5.229563985331916,
+   "rep4": 0.02696871628910469,
+   "relative_final_rms": 0.20387910306453705,
+   "agreement": 0.9412915851272016
+  },
+  {
+   "seed": 1905,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 943,
+   "nll": 3.1758828163146973,
+   "entropy": 5.140001658071475,
+   "rep4": 0.022316684378320906,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1905,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 947,
+   "nll": 3.203315258026123,
+   "entropy": 5.146553211006829,
+   "rep4": 0.022222222222222254,
+   "relative_final_rms": 0.18749389052391052,
+   "agreement": 0.9501466275659824
+  },
+  {
+   "seed": 1906,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 926,
+   "nll": 2.7066893577575684,
+   "entropy": 4.952010305391921,
+   "rep4": 0.08982683982683981,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1906,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 928,
+   "nll": 2.717498540878296,
+   "entropy": 4.974407878246244,
+   "rep4": 0.08963282937365014,
+   "relative_final_rms": 0.20685938000679016,
+   "agreement": 0.9481915933528837
+  },
+  {
+   "seed": 1907,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 913,
+   "nll": 3.5281643867492676,
+   "entropy": 5.181470895115956,
+   "rep4": 0.04390779363336994,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1907,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 912,
+   "nll": 3.4883816242218018,
+   "entropy": 5.179147105507404,
+   "rep4": 0.045054945054945006,
+   "relative_final_rms": 0.2928178012371063,
+   "agreement": 0.8944281524926686
+  },
+  {
+   "seed": 1908,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 943,
+   "nll": 2.82688570022583,
+   "entropy": 5.129988909526364,
+   "rep4": 0.03081827842720508,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1908,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 941,
+   "nll": 2.886012077331543,
+   "entropy": 5.146187384967721,
+   "rep4": 0.028753993610223683,
+   "relative_final_rms": 0.24524126946926117,
+   "agreement": 0.9345063538611925
+  },
+  {
+   "seed": 1909,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 936,
+   "nll": 2.5526483058929443,
+   "entropy": 4.862791968367907,
+   "rep4": 0.0728051391862955,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1909,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 933,
+   "nll": 2.657386541366577,
+   "entropy": 4.876898413472173,
+   "rep4": 0.07303974221267451,
+   "relative_final_rms": 0.24121852219104767,
+   "agreement": 0.9217986314760508
+  },
+  {
+   "seed": 1910,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 922,
+   "nll": 2.802034616470337,
+   "entropy": 4.929134956436809,
+   "rep4": 0.07934782608695656,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1910,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 927,
+   "nll": 2.8317389488220215,
+   "entropy": 4.9564340422084285,
+   "rep4": 0.07027027027027022,
+   "relative_final_rms": 0.290793776512146,
+   "agreement": 0.8807429130009775
+  },
+  {
+   "seed": 1911,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 960,
+   "nll": 3.0849740505218506,
+   "entropy": 5.276172283778832,
+   "rep4": 0.012526096033402934,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1911,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 963,
+   "nll": 3.092184543609619,
+   "entropy": 5.279758525125201,
+   "rep4": 0.012486992715920908,
+   "relative_final_rms": 0.13264591991901398,
+   "agreement": 0.9755381604696673
+  },
+  {
+   "seed": 1912,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 980,
+   "nll": 3.1355485916137695,
+   "entropy": 5.232136107176871,
+   "rep4": 0.06748466257668717,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1912,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 978,
+   "nll": 3.0761120319366455,
+   "entropy": 5.213414387226109,
+   "rep4": 0.06659836065573765,
+   "relative_final_rms": 0.24676404893398285,
+   "agreement": 0.9022482893450635
+  },
+  {
+   "seed": 1913,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 893,
+   "nll": 3.000121593475342,
+   "entropy": 5.232422282883113,
+   "rep4": 0.08417508417508412,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1913,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 893,
+   "nll": 3.0501549243927,
+   "entropy": 5.233211741953297,
+   "rep4": 0.0785634118967452,
+   "relative_final_rms": 0.2555757761001587,
+   "agreement": 0.9208211143695014
+  },
+  {
+   "seed": 1914,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 924,
+   "nll": 2.8403077125549316,
+   "entropy": 4.77492543684337,
+   "rep4": 0.10086767895878523,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1914,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 925,
+   "nll": 2.822702169418335,
+   "entropy": 4.7959104429022865,
+   "rep4": 0.09859154929577463,
+   "relative_final_rms": 0.33211231231689453,
+   "agreement": 0.8709677419354839
+  },
+  {
+   "seed": 1915,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 944,
+   "nll": 3.321406841278076,
+   "entropy": 5.362336971391337,
+   "rep4": 0.03290870488322717,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1915,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 943,
+   "nll": 3.3466222286224365,
+   "entropy": 5.384180540252871,
+   "rep4": 0.03081827842720508,
+   "relative_final_rms": 0.200015589594841,
+   "agreement": 0.9413489736070382
+  },
+  {
+   "seed": 1916,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 935,
+   "nll": 3.3369596004486084,
+   "entropy": 5.215006874248218,
+   "rep4": 0.024651661307609873,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1916,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 925,
+   "nll": 3.3368194103240967,
+   "entropy": 5.219400314631967,
+   "rep4": 0.021668472372697756,
+   "relative_final_rms": 0.2723698616027832,
+   "agreement": 0.913894324853229
+  },
+  {
+   "seed": 1917,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 933,
+   "nll": 3.1406092643737793,
+   "entropy": 5.376052682939866,
+   "rep4": 0.02470461868958107,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1917,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 933,
+   "nll": 3.1277427673339844,
+   "entropy": 5.372970302139433,
+   "rep4": 0.022556390977443663,
+   "relative_final_rms": 0.2358035296201706,
+   "agreement": 0.9217986314760508
+  },
+  {
+   "seed": 1918,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 949,
+   "nll": 2.834528923034668,
+   "entropy": 5.031991852442565,
+   "rep4": 0.05068637803590281,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1918,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 946,
+   "nll": 2.806586980819702,
+   "entropy": 5.017627443168111,
+   "rep4": 0.05084745762711862,
+   "relative_final_rms": 0.31368979811668396,
+   "agreement": 0.8817204301075269
+  },
+  {
+   "seed": 1919,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 948,
+   "nll": 2.931373357772827,
+   "entropy": 5.259582748549338,
+   "rep4": 0.038054968287526414,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1919,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 946,
+   "nll": 2.9132330417633057,
+   "entropy": 5.250284362634704,
+   "rep4": 0.03601694915254239,
+   "relative_final_rms": 0.21366630494594574,
+   "agreement": 0.9442815249266863
+  },
+  {
+   "seed": 1920,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 951,
+   "nll": 2.735870838165283,
+   "entropy": 5.12521323124118,
+   "rep4": 0.11696522655426767,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1920,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 946,
+   "nll": 2.7058844566345215,
+   "entropy": 5.121340989076128,
+   "rep4": 0.11758474576271183,
+   "relative_final_rms": 0.1614616960287094,
+   "agreement": 0.9560117302052786
+  },
+  {
+   "seed": 1921,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 944,
+   "nll": 3.0807292461395264,
+   "entropy": 5.05993616140315,
+   "rep4": 0.04458598726114649,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1921,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 940,
+   "nll": 3.1388046741485596,
+   "entropy": 5.016315334296641,
+   "rep4": 0.04584221748400852,
+   "relative_final_rms": 0.3690863847732544,
+   "agreement": 0.8250244379276638
+  },
+  {
+   "seed": 1922,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 930,
+   "nll": 2.8074984550476074,
+   "entropy": 4.938300639330052,
+   "rep4": 0.07219827586206895,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1922,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 932,
+   "nll": 2.868062973022461,
+   "entropy": 4.93926291041371,
+   "rep4": 0.07096774193548383,
+   "relative_final_rms": 0.223547101020813,
+   "agreement": 0.9227005870841487
+  },
+  {
+   "seed": 1923,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 944,
+   "nll": 3.39304256439209,
+   "entropy": 5.415480300441589,
+   "rep4": 0.018046709129511673,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1923,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 941,
+   "nll": 3.413151741027832,
+   "entropy": 5.420381836914192,
+   "rep4": 0.015974440894568676,
+   "relative_final_rms": 0.13674812018871307,
+   "agreement": 0.9638318670576735
+  },
+  {
+   "seed": 1924,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 864,
+   "nll": 3.4173696041107178,
+   "entropy": 5.0862299937362145,
+   "rep4": 0.04176334106728541,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1924,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 862,
+   "nll": 3.4108195304870605,
+   "entropy": 5.079694394060685,
+   "rep4": 0.03953488372093028,
+   "relative_final_rms": 0.2926742732524872,
+   "agreement": 0.8895405669599218
+  },
+  {
+   "seed": 1925,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 940,
+   "nll": 2.9679858684539795,
+   "entropy": 5.167451273742202,
+   "rep4": 0.06503198294243073,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1925,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 928,
+   "nll": 3.0060722827911377,
+   "entropy": 5.1609107954431686,
+   "rep4": 0.057235421166306644,
+   "relative_final_rms": 0.2686682939529419,
+   "agreement": 0.9051808406647116
+  },
+  {
+   "seed": 1926,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 948,
+   "nll": 3.084587574005127,
+   "entropy": 5.181139945529713,
+   "rep4": 0.030655391120507414,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1926,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 952,
+   "nll": 3.097990036010742,
+   "entropy": 5.184974525988081,
+   "rep4": 0.02947368421052632,
+   "relative_final_rms": 0.17865727841854095,
+   "agreement": 0.9481409001956947
+  },
+  {
+   "seed": 1927,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 926,
+   "nll": 2.871811866760254,
+   "entropy": 5.134045904330963,
+   "rep4": 0.06601731601731597,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1927,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 933,
+   "nll": 2.8753955364227295,
+   "entropy": 5.143712548449646,
+   "rep4": 0.0708915145005371,
+   "relative_final_rms": 0.24737492203712463,
+   "agreement": 0.9335288367546432
+  },
+  {
+   "seed": 1928,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 971,
+   "nll": 2.9410548210144043,
+   "entropy": 5.245003443320378,
+   "rep4": 0.044375644994840036,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1928,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 974,
+   "nll": 2.9509389400482178,
+   "entropy": 5.281845331409375,
+   "rep4": 0.043209876543209846,
+   "relative_final_rms": 0.2390683889389038,
+   "agreement": 0.9168297455968689
+  },
+  {
+   "seed": 1929,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 915,
+   "nll": 3.212834596633911,
+   "entropy": 5.248565982788954,
+   "rep4": 0.020810514786418377,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1929,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 914,
+   "nll": 3.2022078037261963,
+   "entropy": 5.246313990182992,
+   "rep4": 0.021929824561403466,
+   "relative_final_rms": 0.14664199948310852,
+   "agreement": 0.9745845552297165
+  },
+  {
+   "seed": 1930,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 913,
+   "nll": 3.2688450813293457,
+   "entropy": 5.455191834790669,
+   "rep4": 0.035126234906695974,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1930,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 909,
+   "nll": 3.2766480445861816,
+   "entropy": 5.465577884726844,
+   "rep4": 0.03528114663726567,
+   "relative_final_rms": 0.28137314319610596,
+   "agreement": 0.8817204301075269
+  },
+  {
+   "seed": 1931,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 926,
+   "nll": 3.101515293121338,
+   "entropy": 5.26017490070119,
+   "rep4": 0.04004329004328999,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1931,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 926,
+   "nll": 3.111717700958252,
+   "entropy": 5.24298974854331,
+   "rep4": 0.045454545454545414,
+   "relative_final_rms": 0.3585144579410553,
+   "agreement": 0.8649706457925636
+  },
+  {
+   "seed": 1932,
+   "K": 32,
+   "condition": "exact",
+   "tokens": 937,
+   "nll": 3.052642583847046,
+   "entropy": 5.28176349050859,
+   "rep4": 0.016042780748663055,
+   "relative_final_rms": 0.0,
+   "agreement": 1.0
+  },
+  {
+   "seed": 1932,
+   "K": 32,
+   "condition": "last8",
+   "tokens": 935,
+   "nll": 3.1296143531799316,
+   "entropy": 5.28290660571757,
+   "rep4": 0.012861736334405127,
+   "relative_final_rms": 0.2147303968667984,
+   "agreement": 0.9354207436399217
+  }
+ ],
+ "summary": [
+  {
+   "K": 32,
+   "condition": "exact",
+   "n": 32,
+   "ppl": {
+    "point": 20.415306986372304,
+    "ci95": [
+     18.788307580892408,
+     22.208208850881153
+    ]
+   },
+   "relative_final_rms": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "agreement": {
+    "point": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "entropy": {
+    "point": 5.155943740501197,
+    "ci95": [
+     5.098179110004074,
+     5.21249664578891
+    ]
+   },
+   "rep4": {
+    "point": 0.05113224720327757,
+    "ci95": [
+     0.041502422878244925,
+     0.061386952359992794
+    ]
+   },
+   "ppl_ratio": {
+    "point": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "K": 32,
+   "condition": "last8",
+   "n": 32,
+   "ppl": {
+    "point": 20.683302388001916,
+    "ci95": [
+     19.121670993816352,
+     22.44192314485525
+    ]
+   },
+   "relative_final_rms": {
+    "point": 0.24255124339833856,
+    "ci95": [
+     0.22250375313451515,
+     0.2633066266193055
+    ]
+   },
+   "agreement": {
+    "point": 0.9184495952199222,
+    "ci95": [
+     0.9063529084541362,
+     0.9297733503263014
+    ]
+   },
+   "entropy": {
+    "point": 5.157133487679731,
+    "ci95": [
+     5.100309946047357,
+     5.213760854432931
+    ]
+   },
+   "rep4": {
+    "point": 0.050207497671679424,
+    "ci95": [
+     0.04061965709934352,
+     0.06031154945962469
+    ]
+   },
+   "ppl_ratio": {
+    "point": 1.0131271796112842,
+    "ci95": [
+     1.0001604244301576,
+     1.026289554573768
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "remaining_moduli": [
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "server_has_secret_key": false,
+  "public_decrypt_exception": "ValueError",
+  "client_decrypt_values": [
+    0.00013745769472833523,
+    0.0006049942589171366
+  ],
+  "plaintext_values": [
+    0.00013750000000000004,
+    0.0006048
+  ]
+}

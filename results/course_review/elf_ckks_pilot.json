@@ -1,0 +1,228 @@
+{
+ "seeds": [
+  901,
+  902,
+  903
+ ],
+ "public_has_secret_key": false,
+ "transport": "local multiprocessing pipe",
+ "public_context_bytes": 67483655,
+ "degree": 8192,
+ "coeff_modulus_bits": [
+  43,
+  33,
+  33,
+  33,
+  33,
+  43
+ ],
+ "scale_bits": 33,
+ "threads": 4,
+ "c": 0.15084195852491028,
+ "records": [
+  {
+   "seed": 901,
+   "arm": "exact",
+   "tokens": 4,
+   "stages": [
+    {
+     "stage": "qkv",
+     "up": 1716712,
+     "down": 1398602,
+     "server_s": 26.934032207820565,
+     "ipc_s": 0.005591959226876497,
+     "client_codec_s": 0.04628995782695711
+    },
+    {
+     "stage": "o",
+     "up": 1714257,
+     "down": 1402161,
+     "server_s": 11.877891833195463,
+     "ipc_s": 0.005320333642885089,
+     "client_codec_s": 0.05548545834608376
+    },
+    {
+     "stage": "up",
+     "up": 1713497,
+     "down": 2794056,
+     "server_s": 51.91697558294982,
+     "ipc_s": 0.010447708889842033,
+     "client_codec_s": 0.05566608323715627
+    },
+    {
+     "stage": "down",
+     "up": 1717438,
+     "down": 1402863,
+     "server_s": 56.04604808310978,
+     "ipc_s": 0.006229708902537823,
+     "client_codec_s": 0.062325041042640805
+    }
+   ],
+   "total_s": 147.02388941706158,
+   "client_s": 0.2213519993238151,
+   "ckks_relative_error": 3.2371281122323126e-05,
+   "total_relative_error": 3.2371281122323126e-05,
+   "plain_relative_error": 0.0
+  },
+  {
+   "seed": 901,
+   "arm": "cached",
+   "tokens": 4,
+   "stages": [
+    {
+     "stage": "qkv",
+     "up": 1714989,
+     "down": 1399330,
+     "server_s": 13.671399499988183,
+     "ipc_s": 0.003304749960079789,
+     "client_codec_s": 0.025794583139941096
+    },
+    {
+     "stage": "o",
+     "up": 1717597,
+     "down": 1397459,
+     "server_s": 23.272389541147277,
+     "ipc_s": 0.003438208717852831,
+     "client_codec_s": 0.03360837511718273
+    },
+    {
+     "stage": "gate_input",
+     "up": 1715543,
+     "down": 1402770,
+     "server_s": 50.72017379105091,
+     "ipc_s": 0.005650833947584033,
+     "client_codec_s": 0.03916208306327462
+    },
+    {
+     "stage": "gate_output",
+     "up": 1717524,
+     "down": 761571,
+     "server_s": 40.36160050006583,
+     "ipc_s": 0.006478708004578948,
+     "client_codec_s": 0.0569502511061728
+    }
+   ],
+   "total_s": 128.20039704209194,
+   "client_s": 0.15596120920963585,
+   "ckks_relative_error": 0.026592692360281944,
+   "total_relative_error": 0.026592692360281944,
+   "plain_relative_error": 0.0
+  },
+  {
+   "seed": 901,
+   "arm": "quadratic",
+   "tokens": 4,
+   "stages": [
+    {
+     "stage": "qkv",
+     "up": 1712137,
+     "down": 1399345,
+     "server_s": 31.61462354194373,
+     "ipc_s": 0.006433249916881323,
+     "client_codec_s": 0.0574430413544178
+    },
+    {
+     "stage": "o",
+     "up": 1711850,
+     "down": 1402874,
+     "server_s": 30.424431124934927,
+     "ipc_s": 0.0062975839246064425,
+     "client_codec_s": 0.07460529101081192
+    },
+    {
+     "stage": "fused",
+     "up": 1711590,
+     "down": 412306,
+     "server_s": 102.8726800000295,
+     "ipc_s": 0.003238457953557372,
+     "client_codec_s": 0.05164808384142816
+    }
+   ],
+   "total_s": 165.1121465829201,
+   "client_s": 0.18444262421689928,
+   "ckks_relative_error": 0.08264558017253876,
+   "total_relative_error": 0.16947133839130402,
+   "plain_relative_error": 0.17367590963840485
+  },
+  {
+   "seed": 902,
+   "arm": "cached",
+   "tokens": 4,
+   "stages": [
+    {
+     "stage": "qkv",
+     "up": 1716228,
+     "down": 1401446,
+     "server_s": 39.1376293329522,
+     "ipc_s": 0.005634667119011283,
+     "client_codec_s": 0.06756229186430573
+    },
+    {
+     "stage": "o",
+     "up": 1718266,
+     "down": 1399410,
+     "server_s": 29.644660582998767,
+     "ipc_s": 0.006814958993345499,
+     "client_codec_s": 0.048087457893416286
+    },
+    {
+     "stage": "gate_input",
+     "up": 1717634,
+     "down": 1395970,
+     "server_s": 67.69258054206148,
+     "ipc_s": 0.007938083028420806,
+     "client_codec_s": 0.05607183277606964
+    },
+    {
+     "stage": "gate_output",
+     "up": 1717953,
+     "down": 764856,
+     "server_s": 46.563462750054896,
+     "ipc_s": 0.004648416768759489,
+     "client_codec_s": 0.058919958071783185
+    }
+   ],
+   "total_s": 183.29494912503287,
+   "client_s": 0.23157979105599225,
+   "ckks_relative_error": 0.02262575551867485,
+   "total_relative_error": 0.02262575551867485,
+   "plain_relative_error": 0.0
+  },
+  {
+   "seed": 902,
+   "arm": "quadratic",
+   "tokens": 4,
+   "stages": [
+    {
+     "stage": "qkv",
+     "up": 1714565,
+     "down": 1399982,
+     "server_s": 35.405871249968186,
+     "ipc_s": 0.005626416066661477,
+     "client_codec_s": 0.07210600096732378
+    },
+    {
+     "stage": "o",
+     "up": 1713449,
+     "down": 1396497,
+     "server_s": 32.833997667068616,
+     "ipc_s": 0.005686874967068434,
+     "client_codec_s": 0.06574966595508158
+    },
+    {
+     "stage": "fused",
+     "up": 1716010,
+     "down": 412395,
+     "server_s": 79.77786729112267,
+     "ipc_s": 0.004164458950981498,
+     "client_codec_s": 0.04236775008030236
+    }
+   ],
+   "total_s": 148.21419491712004,
+   "client_s": 0.18098095897585154,
+   "ckks_relative_error": 0.09249503910541534,
+   "total_relative_error": 0.15284612774848938,
+   "plain_relative_error": 0.14809785783290863
+  }
+ ]
+}

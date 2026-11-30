@@ -1,0 +1,14 @@
+[
+  {
+    "seed": 811,
+    "K": 8,
+    "positions": 1024,
+    "matches": 1024
+  },
+  {
+    "seed": 811,
+    "K": 32,
+    "positions": 1024,
+    "matches": 1024
+  }
+]
