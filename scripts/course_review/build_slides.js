@@ -176,16 +176,7 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
 {
   const s = content('4 · Key findings', 'Propagation of a block-1 gate error over 32 rounds',
     `About 65 seconds. This answers question 2. I changed the gate in block 1 only in the first of 32 rounds and then switched back. After that round the latent state differed by ${pct(TR['32first'][0].point, 2)}. By the end it differed by ${pct(Q['32first'].relative_final_rms.point)}, and only ${pct(Q['32first'].agreement.point)} of tokens matched. Applying the gate every round makes it worse. Most of the growth is in the last rounds, when the state commits to words. Both perplexity intervals include the exact-model value for the every-round block-1 test.`);
-  const t1 = TR['32first'], t2 = TR['32every'];
-  const labels = t1.map((_, i) => ((i + 1) % 4 === 0 || i === 0 ? String(i + 1) : ''));
-  s.addChart(pres.charts.LINE, [
-    { name: 'Changed in round 1 only', labels, values: t1.map((v) => 100 * v.point) },
-    { name: 'Changed every round', labels, values: t2.map((v) => 100 * v.point) },
-  ], { x: X0, y: 1.7, w: 7.4, h: 4.9, chartColors: [BLUE, ORANGE2], lineSize: 2.5, lineDataSymbol: 'none',
-    valAxisLogScaleBase: 10, valAxisTitle: 'Latent error vs exact (%)', showValAxisTitle: true, catAxisTitle: 'Denoising round (of 32)', showCatAxisTitle: true,
-    valAxisLabelFontFace: FONT, catAxisLabelFontFace: FONT, valAxisLabelFontSize: 11, catAxisLabelFontSize: 11, valAxisTitleFontSize: 12, catAxisTitleFontSize: 12,
-    valAxisLabelColor: MUTED, catAxisLabelColor: MUTED, valGridLine: { color: 'E3E6E9', size: 0.5 }, catGridLine: { style: 'none' },
-    showLegend: true, legendPos: 'b', legendFontFace: FONT, legendFontSize: 12, valAxisLabelFormatCode: 'General' });
+  s.addImage({ path: path.join(D, 'slide_error_growth.png'), x: X0, y: 1.7, w: 7.4, h: 4.9, altText: 'Latent error vs exact over 32 denoising rounds, block-1 quadratic in round 1 only and in every round, log scale' });
   box(s, 8.4, 1.9, 4.3, 4.4, { line: null, size: 16, gap: 12, body: [
     `One change in round 1: latent error ${pct(TR['32first'][0].point, 2)} → ${pct(Q['32first'].relative_final_rms.point)} by round 32.`,
     `Tokens matching exact: ${pct(Q['32first'].agreement.point)} (round 1 only), ${pct(Q['32every'].agreement.point)} (every round).`,
@@ -211,17 +202,7 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
   const s = content('4 · Key findings', 'Held-out polynomial approximation error by block',
     'About 50 seconds. Each block sees a different input range, up to more than 100 in the last block. The block-1 quadratic reused elsewhere is worse than 100 percent error in four blocks. Plain Chebyshev interpolation wastes accuracy because the inputs are heavy-tailed. Weighting the fit by how much each value matters, b squared, and keeping the polynomial bounded gives degree 15 between about 1 and 9 percent error in every block.');
   const get = (kind, deg) => [...Array(12).keys()].map((b) => 100 * FITS.find((r) => r.kind === kind && r.degree === deg && r.block === b).gate_err);
-  const labels = [...Array(12).keys()].map((b) => String(b + 1));
-  s.addChart(pres.charts.LINE, [
-    { name: 'Block-1 quadratic, reused', labels, values: get('quad_fixed', 2) },
-    { name: 'Chebyshev interpolation, degree 15', labels, values: get('cheb', 15) },
-    { name: 'Weighted fit, degree 7', labels, values: get('wlsr', 7) },
-    { name: 'Weighted fit, degree 15', labels, values: get('wlsr', 15) },
-  ], { x: X0, y: 1.7, w: 8.2, h: 4.95, chartColors: ['424242', 'A65A33', '829CAA', BLUE], lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 4,
-    valAxisLogScaleBase: 10, valAxisTitle: 'Gate error on held-out seed (%)', showValAxisTitle: true, catAxisTitle: 'Transformer block', showCatAxisTitle: true,
-    valAxisLabelFontFace: FONT, catAxisLabelFontFace: FONT, valAxisLabelFontSize: 11, catAxisLabelFontSize: 11, valAxisTitleFontSize: 12, catAxisTitleFontSize: 12,
-    valAxisLabelColor: MUTED, catAxisLabelColor: MUTED, valGridLine: { color: 'E3E6E9', size: 0.5 }, catGridLine: { style: 'none' },
-    showLegend: true, legendPos: 'b', legendFontFace: FONT, legendFontSize: 11, valAxisLabelFormatCode: 'General' });
+  s.addImage({ path: path.join(D, 'slide_gate_fits.png'), x: X0, y: 1.7, w: 8.2, h: 4.95, altText: 'Held-out gate error by transformer block for four polynomial fits, log scale' });
   const w15 = get('wlsr', 15), q2 = get('quad_fixed', 2), c15 = get('cheb', 15);
   box(s, 9.1, 1.9, 3.6, 4.4, { line: null, size: 16, gap: 12, body: [
     `Block-1 quadratic reused: ${Math.min(...q2).toFixed(0)}–${Math.max(...q2).toFixed(0)}% error.`,
@@ -283,5 +264,5 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
   s.addNotes('Restate: the client can step back where the error is tolerated, and the hard part is the rare large activations. Then take questions.');
 }
 
-const out = path.join(D, 'Project Presentation.pptx');
+const out = path.join(D, 'Zhao - Project Presentation.pptx');
 pres.writeFile({ fileName: out }).then(() => console.log('wrote', out));
