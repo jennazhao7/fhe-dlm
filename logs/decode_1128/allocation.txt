@@ -1,0 +1,96 @@
+Loading CRC_default/1.1
+gpu_card              gpu         RSMAP       <=       FORCED         JOB           0          0          YES      0.000000    NO           NO
+m_gpu                 mgpu        INT         <=       YES            NO            0          0          NO       0.000000    YES          YES
+complex_values        gpu_card=4(gpu0[cuda_id=0,device=/dev/nvidia0] \
+                      gpu1[cuda_id=1,device=/dev/nvidia1] gpu2[cuda_id=2, \
+                      device=/dev/nvidia2] gpu3[cuda_id=3, \
+                      m_cache_l3=19712.000000K,m_core=24,m_gpu=4, \
+qname                 gpu
+hostlist              @bakerlab @crc_gpu @csecri-p100 @csecri-titanxp \
+                      @csecri-v100 @cvrl_gpu @joshi_2080ti @joshi_titanv \
+                      @mjiang2 @li @luo_gpu @nlp-titanxp @acms_2080ti \
+                      @luo_gpu-long @dowling_gpu @jung_gpu @mobashery_gpu \
+                      @acms_a40 @yye7_a40 @naber_a40 @holland_a10 @test_gpu \
+                      [@csecri-p100=24],[@cvrl-titanxp=24],[@dowling_gpu=24], \
+                      [@jung_gpu=24],[@mobashery_gpu=24],[@joshi_rtx6k=24], \
+                      [@luo_gpu=24],[@luo_gpu-long=24],[@csecri-v100=16], \
+prolog                NONE
+starter_method        NONE
+user_lists            NONE,[@bakerlab=bakerlab,crc],[@cvrl_gpu=crc,cvrl], \
+                      crc],[@li=li,crc],[@luo_gpu=crc,luo_gpu],[@joshi=crc, \
+                      joshi],[@luo_gpu-long=luo_gpu,crc],[@dowling_gpu=crc, \
+                      dowling],[@jung_gpu=crc,jung],[@mobashery_gpu=crc, \
+                      [@test_gpu=crc],[@coba-a40=crc,coba-gpu], \
+xuser_lists           gpuaccessdeny
+s_rt                  720:00:00,[@crc_gpu=96:00:00],[@luo_gpu=72:00:00], \
+h_rt                  720:00:00,[@crc_gpu=96:00:00],[@luo_gpu=72:00:00], \
+#!/bin/bash
+#$ -N fhedlm_plain_probe
+#$ -j y
+#$ -q gpu@@jung_gpu
+#$ -l gpu=1
+#$ -pe smp 8
+#$ -M jzhao7@nd.edu
+#$ -m abe
+#$ -l h_rt=8:00:00
+#
+# Plaintext probes on MDLM-OWT (scripts/plain_probe.py), one GPU:
+#   ranges  E1 activation ranges by mask ratio  -> results/plain/ranges.json
+#   noise   bootstrap-noise tolerance at 2^-b   -> results/plain/noise.json
+#   outlier massive-activation stats + noise with the outlier handled (offset / oracle)
+#           -> results/plain/outlier.json   (qsub -v PROBES=outlier ...)
+#   noise2sink / noise2pin0  rerun at the bootstrap's RMS-matched precision
+#           (1 pass ~ b=11, 2 passes ~ b=19) with gen-PPL at EVERY level, with
+#           the position-0 sink as-is vs position 0 never masked (--pin0)
+#           -> results/plain/noise2_{sink,pin0}.json
+#           qsub -v PROBES="noise2sink noise2pin0" cluster/job_plain_probe.sh
+#   approx  E1 zero-shot: each E5-circuit op (fixed-constant norm, (q.k)^2/Z
+#           attention, Chebyshev GELU) swapped into MDLM, alone and together
+#           -> results/plain/approx.json        (scripts/approx_probe.py)
+#   spikes  attribute the remaining --pin0 spikes; 1-pass gen-PPL with
+#           <|endoftext|> never sampled          -> results/plain/spikes.json
+#   e2order E2 commit-ordering ablation, BD3-LM B=4/8/16 + MDLM global
+#           -> results/plain/e2_order.json      (scripts/e2_order.py; resumable)
+#   e2ent   E2 entropy-matched follow-up: confidence with Gumbel choice
+#           temperature / sampling temperature, random at T < 1, real-text
+#           reference -> results/plain/e2_entropy.json (e2_order.py --sweep)
+#   alpha   spec-AR acceptance, 2/4-layer distilled GPT-2 drafts
+#           -> results/plain/spec_alpha.json    (scripts/spec_alpha.py)
+#           one probe per job, one GPU each:
+#   alpha2  re-measure the saved drafts with the EOS-padding fix (no
+#           distillation)               -> results/plain/spec_alpha2.json
+#   e1pilot E1 KD pilot: MDLM -> E5 circuit, stages norms / attention / GELU /
+#           bootstrap noise, eval after each -> results/plain/e1_pilot2.json,
+#           ckpt/e1_pilot2/stage{A,B,C,D}.pt (scripts/e1_kd.py; resumes by stage;
+#           v1 without the residual bound: e1_pilot.json, ckpt/e1_pilot)
+#   e1pilot3 v3: EOS between articles + 1/4 of each batch from the student's own samples,
+#           attention re-calibrated before B; starts from v2's stageA.pt with 1000 more A
+#           steps -> results/plain/e1_pilot3.json, ckpt/e1_pilot3/ (qsub -l gpu=2)
+#   e1bc64 / e1bc256  E1 with EXACT norms (--exact-norm): stages B (attention) and C (GELU) only,
+#           at L = 64 (one ciphertext) or 256 -> results/plain/e1_bc<L>.json, ckpt/e1_bc<L>/.
+#           The student of E5's norm-assist protocol (scripts/e5_circuit.py --norm client).
+#   e1where replay the v2 stage-A eval's generation on the GPU and locate the
+#           1.6e8 residual spike -> results/plain/e1_resid_where.json
+#           (scripts/e1_resid_where.py; ~15 min; qsub -l gpu=2 like e1pilot)
+#           qsub -l gpu=2 -v PROBES=e1pilot cluster/job_plain_probe.sh  (see the card check below)
+#           for p in approx spikes e2order alpha; do qsub -v PROBES=$p cluster/job_plain_probe.sh; done
+# Checkpoints/data are prefetched into hf-cache on the front end; compute nodes
+# have no network, so everything runs offline.
+#
+#   qstat -u jzhao7 ; qsub cluster/job_plain_probe.sh
+#   qsub -v PROBES="noise" cluster/job_plain_probe.sh      # just one
+source ~/.bashrc
+set -uo pipefail
+export FHEDLM_ROOT=/groups/tjung/jzhao7/fhe-dlm
+cd "$FHEDLM_ROOT"
+source cluster/job_common.sh
+set +e
+PY=/groups/tjung/jzhao7/conda-envs/fhedlm/bin/python
+export HF_HOME="$FHEDLM_ROOT/hf-cache" HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=${NSLOTS:-8}
+mkdir -p results/plain results/logs
+# 1636812 and 1640363 both landed on qa-rtx6k-019 GPU 00000000:2F:00.0 and sat
+# for hours at ~500 MB RSS with no output (CUDA init never returned); the other
+# three cards were fine. Fail fast instead of burning the h_rt. 1655431 and
+# 1655468 were handed that card again (the only free one), so the e1pilot is
+# submitted with `qsub -l gpu=2 ...`: SGE exposes the assigned cards as 0..n-1

@@ -1,0 +1,15 @@
+Loading CRC_default/1.1
+job=1832781 at 2026-11-28T12:33:32-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run g0teacher 2026-11-28T12:33:47-05:00
+job=1832782 at 2026-11-28T12:33:34-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run g0late 2026-11-28T12:33:47-05:00
+results/plain/decode_1128_work/g0late.1832782.log
+batch 8 64
+batch 16 64
+results/plain/decode_1128_work/g0teacher.1832781.log
+batch 8 64
+batch 16 64

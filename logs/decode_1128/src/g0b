@@ -1,0 +1,2 @@
+run g0late 8 --arm student_late --sampler ancestral --passes 32 --seed 1100 --n 64 --top-p 1 --repro
+run g0spec 16 --arm ar_spec --n 64 --seed 5400 --top-p .9

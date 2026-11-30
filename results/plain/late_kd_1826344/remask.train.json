@@ -1,0 +1,55 @@
+{
+  "arm": "remask",
+  "start": "ckpt/e1_bc256/stageB.pt",
+  "optimizer_steps": 512,
+  "batch_size": 8,
+  "lr": 2e-05,
+  "constant_lr": 0.0002,
+  "warmup": 32,
+  "pool_refresh_every": 64,
+  "paths_per_refresh": 64,
+  "denoising_steps": 32,
+  "last_steps": 16,
+  "history": [
+    {
+      "step": 64,
+      "masked_tokens": 35681,
+      "masked_token_kl": 0.668771862223632
+    },
+    {
+      "step": 128,
+      "masked_tokens": 35182,
+      "masked_token_kl": 0.6605656580374447
+    },
+    {
+      "step": 192,
+      "masked_tokens": 33606,
+      "masked_token_kl": 0.6370416589682991
+    },
+    {
+      "step": 256,
+      "masked_tokens": 34218,
+      "masked_token_kl": 0.6111146253621573
+    },
+    {
+      "step": 320,
+      "masked_tokens": 34944,
+      "masked_token_kl": 0.6161917376198939
+    },
+    {
+      "step": 384,
+      "masked_tokens": 34499,
+      "masked_token_kl": 0.6109998097606056
+    },
+    {
+      "step": 448,
+      "masked_tokens": 34773,
+      "masked_token_kl": 0.585615877322948
+    },
+    {
+      "step": 512,
+      "masked_tokens": 34956,
+      "masked_token_kl": 0.5890713982733372
+    }
+  ]
+}

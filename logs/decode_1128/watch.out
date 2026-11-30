@@ -1,0 +1,7 @@
+== 1833526
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_ar16_bracket 2026-11-28T14:23:51-05:00
+FINISHED 1833526 2026-11-28T14:27:19-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.95, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 42.828293431140686

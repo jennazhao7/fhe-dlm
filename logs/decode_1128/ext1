@@ -1,0 +1,1 @@
+run ext_teacher_fixedk_128 16 --arm teacher --sampler fixedk --passes 128 --temperature 1.1 --top-p 1

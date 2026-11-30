@@ -1,0 +1,1 @@
+run z_teacher256_extension 16 --arm teacher --sampler fixedk --passes 256 --top-p 1 --temperature 1.1

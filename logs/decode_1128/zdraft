@@ -1,0 +1,1 @@
+run z_ar16_bracket 16 --arm ar_spec --draft-size 16 --top-p .95

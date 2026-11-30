@@ -1,0 +1,12 @@
+Loading CRC_default/1.1
+fhedlm_late.o1826344 | birth 2026-11-27 02:24:16.681211871 -0500 | modified 2026-11-27 02:33:07.118181558 -0500
+results/plain/late_kd_1826344/late.train.log | birth 2026-11-27 02:24:17.772987343 -0500 | modified 2026-11-27 02:30:57.689937093 -0500
+results/plain/late_kd_1826344/late.eval.log | birth 2026-11-27 02:30:57.849935332 -0500 | modified 2026-11-27 02:33:06.461740099 -0500
+  with torch.cuda.amp.autocast(enabled=False):
+batch 64 64
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 32, 'draft': 0, 'top_p': 1.0, 'temp': 1.0, 'n': 64, 'seed': 11, 'batch': 64, 'repro': True, 'legacy': True} 150.79826469458882
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832786 0.83335 ci_overnig jzhao7       r     11/28/2026 12:35:45 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1832806 0.83334 fhedlm_gri jzhao7       r     11/28/2026 12:38:41 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1832810 0.83334 fhedlm_gri jzhao7       r     11/28/2026 12:38:51 gpu@qa-rtx6k-019.crc.nd.edu                                       4        

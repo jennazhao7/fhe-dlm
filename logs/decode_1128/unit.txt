@@ -1,0 +1,6 @@
+1.0 96 full blocks accepted with identical draft
+1.0 max token frequency error 0.012327015399932861
+0.95 96 full blocks accepted with identical draft
+0.95 max token frequency error 0.007917061448097229
+0.9 96 full blocks accepted with identical draft
+0.9 max token frequency error 0.01522267609834671

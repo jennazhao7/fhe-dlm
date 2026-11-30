@@ -1,0 +1,2 @@
+run z_teacher256_full 16 --arm teacher --sampler fixedk --passes 256 --top-p 1
+run z_ar16 16 --arm ar_spec --draft-size 16 --top-p .9

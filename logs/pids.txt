@@ -1,0 +1,187 @@
+70793 ssh-status
+70855 ssh-status
+70888 ssh-logs
+71000 ssh-qstatj
+71050 ssh-head
+71181 rsync-scripts
+71196 ssh-smoke
+71416 ssh-qdel-qsub
+71672 rsync-e2s
+71676 ssh-smoke-e2s
+71927 rsync-job+qsub
+71937 ssh-qsub-e2ent
+73405 ssh-status2
+73439 ssh-peek
+73492 ssh-busid
+73940 rsync-job2
+73953 ssh-requeue
+74043 ssh-check460
+74064 ssh-wait460
+74192 ssh-rechain
+74251 rsync-results
+74272 ssh-eoscheck
+74397 rsync-alpha2
+74401 rsync-job3
+74405 ssh-smoke-alpha2
+74553 ssh-rechain2
+33261 ssh-qhost
+49129 ssh-status3
+49149 rsync-results2
+49154 ssh-tb
+49263 rsync-approx
+49268 ssh-smoke-approx
+50083 ssh-qsub-approx
+50248 ssh-wait-approx
+51497 ssh-wait-approx2
+52671 ssh-wait-approx3
+52927 ssh-wait-approx4
+13520 ssh-approx-done
+13541 rsync-approx
+47199 ssh-mdlm-src
+47233 ssh-mdlm-src2
+47288 rsync-mdlm-src
+47689 rsync-e1
+47710 ssh-smoke-e1
+48019 rsync-e1b
+48022 ssh-smoke-e1b
+48221 rsync-job-e1
+2026-11-01 15:37:11 crcfe01 e1_resid_where (timeout 1500): pid 2405351 host crcfe01.crc.nd.edu
+3056859 (crcfe01 build shell, exited)
+3060422 3077014 3082070 3090970 (crcfe01 build/selftest shells, exited)
+3189432 (crcfe01 build shell, exited)
+3198014 (crcfe01 check shell, exited)
+3202861 (crcfe01 toy run shell, exited)
+3209210 (crcfe01 toy run shell, exited)
+3275268 (crcfe01 mgpu build shell, exited)
+3365175 (crcfe01 check shell, exited)
+3387077 (crcfe01 calib/check shell, exited)
+3394816 (crcfe01 build/toy shell, exited)
+3417506 (crcfe01 mgpu build shell, exited)
+3503293 (crcfe01 calib/check shell, exited)
+3511887 (crcfe01 check shell, exited)
+3674956 (crcfe01 toy shell, exited)
+3783982 (crcfe01 build/toy shell, exited)
+3796517 (crcfe01 toy shell, exited)
+4038450 4059482 (crcfe01: bash + sleep 585 left by a wait loop that the tool backgrounded at 23:00 and I stopped; exit on their own)
+588828 (crcfe01 check shell, exited)
+crcfe01 2501146 build sparse Wed Nov 18 11:40:54 AM EST 2026
+bash: line 1: logs/pids.txt: No such file or directory
+tail: cannot open 'logs/pids.txt' for reading: No such file or directory
+73564 CRC GPU recheck socket check
+73682 CRC GPU recheck socket check
+73692 CRC GPU health check
+73735 CRC GPU health check
+79197 CRC calibration L256
+79267 CRC calibration L256
+80268 CRC calibration L256
+81271 CRC calibration L256
+81294 CRC calibration L256
+81372 CRC calibration L256
+81976 CRC quality comparison
+82041 CRC quality comparison
+82180 CRC quality comparison
+82206 CRC quality comparison
+82486 CRC quality comparison
+82591 CRC quality comparison
+83000 CRC teacher quality comparison
+83010 CRC teacher quality comparison
+83300 CRC teacher quality comparison
+83598 CRC teacher quality comparison
+22182 CRC late KD
+22269 CRC late KD
+23449 CRC late KD
+24276 CRC late KD
+62204 decode grid socket check
+62294 grid SSH
+62320 grid SSH
+62461 grid SSH
+62517 grid SSH
+62895 grid SSH
+62963 grid SSH
+63078 grid SSH
+63295 decode grid SSH
+63330 decode grid SSH
+63463 grid SSH
+63540 decode grid SSH
+63699 decode grid SSH
+63785 decode grid SSH
+63798 grid SSH
+63894 decode grid SSH
+63995 decode grid SSH
+64146 decode grid SSH
+64257 grid SSH
+64846 decode grid SSH
+65058 decode grid SSH
+65729 decode grid SSH
+65939 decode grid SSH
+66569 decode grid SSH
+66873 decode grid SSH
+67626 decode grid SSH
+68226 decode grid SSH
+68288 decode grid SSH
+68931 decode grid SSH
+69099 decode grid SSH
+69978 decode grid SSH
+70397 decode grid SSH
+70678 decode grid SSH
+71517 decode grid SSH
+71763 decode grid SSH
+71827 decode grid SSH
+71909 decode grid SSH
+71981 decode grid SSH
+72040 decode grid SSH
+72096 decode grid SSH
+72163 decode grid SSH
+72181 decode grid SSH
+72201 decode grid SSH
+72310 decode grid SSH
+72427 decode grid SSH
+72702 decode grid SSH
+72751 decode grid SSH
+72807 decode grid SSH
+72860 decode grid SSH
+73016 decode grid SSH
+73243 decode grid SSH
+73639 decode grid SSH
+73998 decode grid SSH
+74072 decode grid SSH
+74114 decode grid SSH
+74183 decode grid SSH
+74238 decode grid SSH
+74304 decode grid SSH
+74384 decode grid SSH
+74444 decode grid SSH
+74506 decode grid SSH
+74571 decode grid SSH
+74633 decode grid SSH
+74688 decode grid SSH
+74774 decode grid SSH
+74835 decode grid SSH
+74891 decode grid SSH
+74953 decode grid SSH
+75013 decode grid SSH
+75211 decode grid SSH
+75265 decode grid SSH
+75582 decode grid SSH
+75630 decode grid SSH
+75762 decode grid SSH
+75935 decode grid SSH
+75998 decode grid SSH
+76195 decode grid SSH
+76406 decode grid SSH
+76575 decode grid SSH
+76598 decode grid SSH
+76754 decode grid SSH
+77033 decode grid SSH
+77365 decode grid SSH
+77420 decode grid SSH
+77485 decode grid SSH
+77546 decode grid SSH
+40801 local ELF block pilot
+41559 local ELF CKKS two-process benchmark
+41736 local ELF quality judge
+41896 extended ELF trajectories and judge
+41559 41577 local ELF client and its public-only worker
+44612 corrected ELF encrypted block benchmark
+44691 secondary ELF quality judge
+45386 late schedule holdout

@@ -1,0 +1,270 @@
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832806 1.50033 fhedlm_gri jzhao7       r     11/28/2026 12:38:41 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1832810
+run ar_d8 2026-11-28T13:29:05-05:00
+run teach16 2026-11-28T13:36:38-05:00
+FINISHED 1832810 2026-11-28T13:38:48-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 16, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 108.67854597565547
+== 1832806
+run late128 2026-11-28T13:07:19-05:00
+run orig128 2026-11-28T13:24:24-05:00
+run late_ancestral 2026-11-28T13:39:11-05:00
+run orig_ancestral 2026-11-28T13:43:27-05:00
+batch 80 128
+batch 96 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832806 1.50033 fhedlm_gri jzhao7       r     11/28/2026 12:38:41 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1832810
+run ar_d8 2026-11-28T13:29:05-05:00
+run teach16 2026-11-28T13:36:38-05:00
+FINISHED 1832810 2026-11-28T13:38:48-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 16, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 108.67854597565547
+== 1832806
+run late128 2026-11-28T13:07:19-05:00
+run orig128 2026-11-28T13:24:24-05:00
+run late_ancestral 2026-11-28T13:39:11-05:00
+run orig_ancestral 2026-11-28T13:43:27-05:00
+batch 48 128
+batch 64 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832806 1.50034 fhedlm_gri jzhao7       r     11/28/2026 12:38:41 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1832810
+run ar_d8 2026-11-28T13:29:05-05:00
+run teach16 2026-11-28T13:36:38-05:00
+FINISHED 1832810 2026-11-28T13:38:48-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 16, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 108.67854597565547
+== 1832806
+run orig128 2026-11-28T13:24:24-05:00
+run late_ancestral 2026-11-28T13:39:11-05:00
+run orig_ancestral 2026-11-28T13:43:27-05:00
+run late16 2026-11-28T13:47:43-05:00
+batch 80 128
+batch 96 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832806 1.50034 fhedlm_gri jzhao7       r     11/28/2026 12:38:41 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1832810
+run ar_d8 2026-11-28T13:29:05-05:00
+run teach16 2026-11-28T13:36:38-05:00
+FINISHED 1832810 2026-11-28T13:38:48-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 16, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 108.67854597565547
+== 1832806
+run orig128 2026-11-28T13:24:24-05:00
+run late_ancestral 2026-11-28T13:39:11-05:00
+run orig_ancestral 2026-11-28T13:43:27-05:00
+run late16 2026-11-28T13:47:43-05:00
+batch 48 128
+batch 64 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832806 1.50035 fhedlm_gri jzhao7       r     11/28/2026 12:38:41 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1832810
+run ar_d8 2026-11-28T13:29:05-05:00
+run teach16 2026-11-28T13:36:38-05:00
+FINISHED 1832810 2026-11-28T13:38:48-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 16, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 108.67854597565547
+== 1832806
+run late_ancestral 2026-11-28T13:39:11-05:00
+run orig_ancestral 2026-11-28T13:43:27-05:00
+run late16 2026-11-28T13:47:43-05:00
+run orig16 2026-11-28T13:50:07-05:00
+/groups/tjung/jzhao7/fhe-dlm/hf-cache/modules/transformers_modules/60054720485e8aa080d5d2f3eaebafe1b829afb9/modeling_mdlm_2.py:411: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args
+  with torch.cuda.amp.autocast(dtype=self.precision):
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832806 1.50035 fhedlm_gri jzhao7       r     11/28/2026 12:38:41 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1832810
+run ar_d8 2026-11-28T13:29:05-05:00
+run teach16 2026-11-28T13:36:38-05:00
+FINISHED 1832810 2026-11-28T13:38:48-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 16, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 108.67854597565547
+== 1832806
+run late_ancestral 2026-11-28T13:39:11-05:00
+run orig_ancestral 2026-11-28T13:43:27-05:00
+run late16 2026-11-28T13:47:43-05:00
+run orig16 2026-11-28T13:50:07-05:00
+batch 48 128
+batch 64 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832806 1.50036 fhedlm_gri jzhao7       r     11/28/2026 12:38:41 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1832810
+run ar_d8 2026-11-28T13:29:05-05:00
+run teach16 2026-11-28T13:36:38-05:00
+FINISHED 1832810 2026-11-28T13:38:48-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 16, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 108.67854597565547
+== 1832806
+run late_ancestral 2026-11-28T13:39:11-05:00
+run orig_ancestral 2026-11-28T13:43:27-05:00
+run late16 2026-11-28T13:47:43-05:00
+run orig16 2026-11-28T13:50:07-05:00
+batch 80 128
+batch 96 128
+
+== 1832810
+run ar_d8 2026-11-28T13:29:05-05:00
+run teach16 2026-11-28T13:36:38-05:00
+FINISHED 1832810 2026-11-28T13:38:48-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 16, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 108.67854597565547
+== 1832806
+run late16 2026-11-28T13:47:43-05:00
+run orig16 2026-11-28T13:50:07-05:00
+FINISHED 1832806 2026-11-28T13:52:31-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'student_orig', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 16, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 547.9884561249543
+
+Retrieved 26 files
+Checked 57 complete settings and 7296 sequences.
+est seconds [330.0, 350.0]
+[
+ [
+  "teacher",
+  "fixedk",
+  128,
+  [
+   4.108343617990613,
+   4.5108261071145535
+  ],
+  "--temperature 1.1 --top-p 1"
+ ],
+ [
+  "teacher",
+  "fixedk",
+  64,
+  [
+   4.2603391744196415,
+   4.582336338236928
+  ],
+  "--temperature 1.1 --top-p 1"
+ ],
+ [
+  "teacher",
+  "ancestral",
+  32,
+  [
+   4.403730381280184,
+   4.649379590060562
+  ],
+  "--temperature 1.1 --top-p 1"
+ ],
+ [
+  "teacher",
+  "fixedk",
+  32,
+  [
+   4.3831937946379185,
+   4.661163658834994
+  ],
+  "--temperature 1.1 --top-p 1"
+ ]
+]
+12:52 CST S1 / G1a • Received all 57 base settings, each with 128 sequences. No grid cuts. H* = 4.7008. One extension for each unsupported curve: teacher/ancestral/32 (H 4.404–4.649), teacher/fixedk/32 (H 4.383–4.661), teacher/fixedk/64 (H 4.260–4.582), teacher/fixedk/128 (H 4.108–4.511).
+/groups/tjung/jzhao7/fhe-dlm/scratch/decodegrid_zmGIr6/plans/ext1_278d0469756b.new: OK
+Your job 1833149 ("fhedlm_grid") has been submitted
+
+/groups/tjung/jzhao7/fhe-dlm/scratch/decodegrid_zmGIr6/plans/ext2_23460179df89.new: OK
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833149 0.50000 fhedlm_gri jzhao7       r     11/28/2026 13:52:52 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+Your job 1833150 ("fhedlm_grid") has been submitted
+
+12:52 CST G1a • Submitted 1833149, 1833150. Use temperature 1.1 if the curve is below the target; use top_p 0.85 and 0.8 if it is above.
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833149 1.00000 fhedlm_gri jzhao7       r     11/28/2026 13:52:52 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1833150 1.00000 fhedlm_gri jzhao7       r     11/28/2026 13:52:54 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833149
+job=1833149 at 2026-11-28T13:52:53-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run ext_teacher_fixedk_128 2026-11-28T13:52:56-05:00
+  with torch.cuda.amp.autocast(enabled=False):
+batch 16 128
+== 1833150
+job=1833150 at 2026-11-28T13:52:55-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run ext_teacher_fixedk_64 2026-11-28T13:52:58-05:00
+batch 16 128
+batch 32 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833149 1.00001 fhedlm_gri jzhao7       r     11/28/2026 13:52:52 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1833150 1.00001 fhedlm_gri jzhao7       r     11/28/2026 13:52:54 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833149
+job=1833149 at 2026-11-28T13:52:53-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run ext_teacher_fixedk_128 2026-11-28T13:52:56-05:00
+batch 64 128
+batch 80 128
+== 1833150
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run ext_teacher_fixedk_64 2026-11-28T13:52:58-05:00
+run ext_teacher_ancestral_32 2026-11-28T13:54:27-05:00
+/groups/tjung/jzhao7/fhe-dlm/hf-cache/modules/transformers_modules/60054720485e8aa080d5d2f3eaebafe1b829afb9/modeling_mdlm_2.py:139: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args
+  with torch.cuda.amp.autocast(enabled=False):
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833150 1.50001 fhedlm_gri jzhao7       r     11/28/2026 13:52:54 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833149
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run ext_teacher_fixedk_128 2026-11-28T13:52:56-05:00
+FINISHED 1833149 2026-11-28T13:55:36-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 128, 'draft': 0, 'top_p': 1.0, 'temp': 1.1, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 514.8396794408008
+== 1833150
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run ext_teacher_fixedk_64 2026-11-28T13:52:58-05:00
+run ext_teacher_ancestral_32 2026-11-28T13:54:27-05:00
+run ext_teacher_fixedk_32 2026-11-28T13:55:29-05:00
+/groups/tjung/jzhao7/fhe-dlm/hf-cache/modules/transformers_modules/60054720485e8aa080d5d2f3eaebafe1b829afb9/modeling_mdlm_2.py:139: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args
+  with torch.cuda.amp.autocast(enabled=False):
+
+== 1833149
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run ext_teacher_fixedk_128 2026-11-28T13:52:56-05:00
+FINISHED 1833149 2026-11-28T13:55:36-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 128, 'draft': 0, 'top_p': 1.0, 'temp': 1.1, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 514.8396794408008
+== 1833150
+run ext_teacher_ancestral_32 2026-11-28T13:54:27-05:00
+run ext_teacher_fixedk_32 2026-11-28T13:55:29-05:00
+FINISHED 1833150 2026-11-28T13:56:28-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 32, 'draft': 0, 'top_p': 1.0, 'temp': 1.1, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 867.0455525379851
+
+Retrieved 30 files
+G1 decision ready: /Users/jiachenzhao/research/fhe-dlm/logs/decode_1128/extended.json

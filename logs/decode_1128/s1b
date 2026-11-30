@@ -1,0 +1,10 @@
+run late32 16 --arm student_late --passes 32
+run orig32 16 --arm student_orig --passes 32
+run late64 16 --arm student_late --passes 64
+run orig64 16 --arm student_orig --passes 64
+run late128 16 --arm student_late --passes 128
+run orig128 16 --arm student_orig --passes 128
+run late_ancestral 16 --arm student_late --sampler ancestral --passes 32
+run orig_ancestral 16 --arm student_orig --sampler ancestral --passes 32
+run late16 16 --arm student_late --passes 16
+run orig16 16 --arm student_orig --passes 16

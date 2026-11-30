@@ -1,0 +1,22 @@
+Loading CRC_default/1.1
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+decode_grid.py: OK
+late_state_kd.py: OK
+plain_probe.py: OK
+quality_spec256.py: OK
+runner: OK
+g0a: OK
+g0b: OK
+SOURCE /groups/tjung/jzhao7/fhe-dlm/scratch/decodegrid_zmGIr6
+Your job 1832781 ("fhedlm_grid") has been submitted
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832781 0.00000 fhedlm_gri jzhao7       qw    11/28/2026 12:33:30                                                                   4        
+Your job 1832782 ("fhedlm_grid") has been submitted

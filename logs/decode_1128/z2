@@ -1,0 +1,1 @@
+run z_teacher256_truncated 16 --arm teacher --sampler fixedk --passes 256 --top-p .95 .9

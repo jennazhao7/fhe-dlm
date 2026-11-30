@@ -1,0 +1,3 @@
+run g0teacher 8 --arm teacher --sampler ancestral --passes 32 --seed 1100 --n 64 --top-p 1 --repro
+run g0fixed 64 --arm teacher --passes 32 --seed 11 --n 64 --top-p 1 --repro
+run g0plain 16 --arm ar_plain --n 64 --seed 5300 --top-p .9

@@ -1,0 +1,2 @@
+run g0fixed_retest 64 --arm teacher --passes 32 --seed 11 --n 64 --top-p 1 --repro
+run g0fixed_historical 64 --arm teacher --passes 32 --seed 11 --n 64 --top-p 1 --repro --legacy-unpinned

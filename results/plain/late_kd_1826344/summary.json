@@ -1,0 +1,80 @@
+{
+  "job": "1826344",
+  "settings": {
+    "late": {
+      "ppl": 1001.8180791705606,
+      "entropy_nats": 4.861651070415974,
+      "mean_nll": 6.909571707447203
+    },
+    "remask": {
+      "ppl": 1124.438978881061,
+      "entropy_nats": 4.8440918028354645,
+      "mean_nll": 7.0250395048145275
+    },
+    "original": {
+      "ppl": 1393.6376928687127,
+      "entropy_nats": 4.885685998946428,
+      "mean_nll": 7.239672652854111
+    },
+    "teacher": {
+      "ppl": 229.04243011112615,
+      "entropy_nats": 4.660305060446262,
+      "mean_nll": 5.4339072707192795
+    },
+    "ar": {
+      "ppl": 90.2146766048376,
+      "entropy_nats": 4.892217203974724,
+      "mean_nll": 4.502192125637741
+    }
+  },
+  "closure": {
+    "late_to_teacher": {
+      "closed_fraction": 0.18280389505343855,
+      "fraction_ci95": [
+        0.1286537074066039,
+        0.23477322830574276
+      ],
+      "nll_recovered": 0.3301009454069081,
+      "initial_nll_gap": 1.8057653821348314,
+      "remaining_ppl_ratio": 4.373941014704145
+    },
+    "late_to_ar": {
+      "closed_fraction": 0.12058567800757072,
+      "fraction_ci95": [
+        0.08317893393827316,
+        0.15621657768089559
+      ],
+      "nll_recovered": 0.3301009454069081,
+      "initial_nll_gap": 2.73748052721637,
+      "remaining_ppl_ratio": 11.104823703561806
+    },
+    "remask_to_teacher": {
+      "closed_fraction": 0.11885993062168297,
+      "fraction_ci95": [
+        0.05186367363222317,
+        0.17884465738242536
+      ],
+      "nll_recovered": 0.2146331480395829,
+      "initial_nll_gap": 1.8057653821348314,
+      "remaining_ppl_ratio": 4.909304264434812
+    },
+    "remask_to_ar": {
+      "closed_fraction": 0.07840536066126265,
+      "fraction_ci95": [
+        0.03402726477821449,
+        0.11830276047166362
+      ],
+      "nll_recovered": 0.2146331480395829,
+      "initial_nll_gap": 2.73748052721637,
+      "remaining_ppl_ratio": 12.464036021615236
+    }
+  },
+  "data_source_comparison": {
+    "late_over_remask_ppl": 0.8909492626869598,
+    "ratio_ci95": [
+      0.8096066313707424,
+      0.9809736454666155
+    ]
+  },
+  "method": "Gap closure is (original NLL - fine-tuned NLL) / (original NLL - reference NLL). 64 generated 256-token sequences per model, scored at tokens 2-256. Intervals use 20000 sequence bootstrap replicates paired across MDLM arms; AR resampled independently. Conditional on this training run."
+}

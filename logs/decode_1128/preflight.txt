@@ -1,0 +1,70 @@
+Loading CRC_default/1.1
+6139db40bf41dfa822fba7d61db55ab3  scripts/plain_probe.py
+Loading CRC_default/1.1
+Loading CRC_default/1.1
+student 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+ar 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+quality exit 0
+Loading CRC_default/1.1
+Loading CRC_default/1.1
+Loading CRC_default/1.1
+teacher 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+teacher_first 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+teacher_last 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+quality exit 0
+Loading CRC_default/1.1
+Loading CRC_default/1.1
+Loading CRC_default/1.1
+late 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+remask 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+late KD exit 0
+Loading CRC_default/1.1
+scratch/quality256_iZFFDN/job.sh
+#!/bin/bash
+#$ -N fhedlm_q256
+#$ -j y
+#$ -q gpu@@jung_gpu
+#$ -l gpu=4
+#$ -pe smp 4
+#$ -M jzhao7@nd.edu
+#$ -m abe
+#$ -l h_rt=0:20:00
+#$ -l h_rt=3:00:00
+set -euo pipefail
+    if [[ "$arm" == student ]]; then bus=2F:00.0; else bus=86:00.0; fi
+    uuid=$(awk -F', ' -v bus="$bus" 'index(toupper($1),bus) {print $2}' <<<"$cards")
+    CUDA_VISIBLE_DEVICES="$uuid" "$py" "$QUALITY_SRC" "$arm" "$outdir/$arm.json" > "$outdir/$arm.log" 2>&1 &
+scratch/teacher256_fCo4CW/job.sh
+#!/bin/bash
+#$ -N fhedlm_t256
+#$ -j y
+#$ -q gpu@@jung_gpu
+#$ -l gpu=4
+#$ -pe smp 4
+#$ -M jzhao7@nd.edu
+#$ -m abe
+#$ -l h_rt=2:00:00
+set -euo pipefail
+cd /groups/tjung/jzhao7/fhe-dlm
+    uuid=$(awk -F', ' -v bus="$bus" 'index(toupper($1),bus) {print $2}' <<<"$cards")
+    CUDA_VISIBLE_DEVICES="$uuid" "$py" "$QUALITY_SRC" "$arm" "$outdir/$arm.json" > "$outdir/$arm.log" 2>&1 &
+run_arm teacher 2F:00.0 &
+run_arm teacher_first 86:00.0 && run_arm teacher_last 86:00.0 || rc=1
+scratch/late256_GlOSUr/job.sh
+#!/bin/bash
+#$ -N fhedlm_late
+#$ -j y
+#$ -q gpu@@jung_gpu
+#$ -l gpu=4
+#$ -pe smp 4
+#$ -M jzhao7@nd.edu
+#$ -m abe
+#$ -l h_rt=3:00:00
+set -euo pipefail
+cd /groups/tjung/jzhao7/fhe-dlm
+    uuid=$(awk -F', ' -v bus="$bus" 'index(toupper($1),bus) {print $2}' <<<"$cards")
+    export CUDA_VISIBLE_DEVICES="$uuid"
+run_arm late 2F:00.0 &
+run_arm remask 86:00.0 || rc=1
+Filesystem                                Size  Used Avail Use% Mounted on
+superior-data.crc.nd.edu:/primary_groups  5.0T  672G  4.4T  14% /groups

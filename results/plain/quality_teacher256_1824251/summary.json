@@ -1,0 +1,126 @@
+{
+  "jobs": {
+    "teacher_and_hybrids": 1824251,
+    "student_and_ar": 1824222
+  },
+  "n_per_setting": 64,
+  "tokens": 256,
+  "intervals": "20,000 sequence bootstrap draws, seed 1126. MDLM arms paired by batch seed and row; AR resampled independently. Per-comparison 95% intervals.",
+  "ar": {
+    "ppl": 90.2146766048376,
+    "entropy_nats": 4.892217203974724
+  },
+  "by_steps": {
+    "16": {
+      "teacher": {
+        "ppl": 366.8224188171163,
+        "entropy_nats": 4.728718779981136
+      },
+      "student": {
+        "ppl": 1849.3680683436914,
+        "entropy_nats": 4.930672235786915
+      },
+      "student_over_teacher": {
+        "point": 5.041589536177484,
+        "ci95": [
+          4.3402139748086075,
+          5.8886828809286005
+        ]
+      },
+      "teacher_over_ar": {
+        "point": 4.066105789237485,
+        "ci95": [
+          3.2613183107896333,
+          5.06820486092709
+        ]
+      },
+      "excess_student_nll_over_teacher": 1.617721416522346,
+      "fraction_of_student_ar_log_ppl_gap_between_student_teacher": 0.5355971352546035
+    },
+    "32": {
+      "teacher": {
+        "ppl": 229.04243011112615,
+        "entropy_nats": 4.660305060446262
+      },
+      "student": {
+        "ppl": 1393.6376928687127,
+        "entropy_nats": 4.885685998946428
+      },
+      "student_over_teacher": {
+        "point": 6.084626731355219,
+        "ci95": [
+          5.180142996515353,
+          7.169767275444657
+        ]
+      },
+      "teacher_over_ar": {
+        "point": 2.538859958611705,
+        "ci95": [
+          2.040198688091804,
+          3.150382709241033
+        ]
+      },
+      "excess_student_nll_over_teacher": 1.8057653821348314,
+      "fraction_of_student_ar_log_ppl_gap_between_student_teacher": 0.659645014524008
+    },
+    "128": {
+      "teacher": {
+        "ppl": 128.6645312329001,
+        "entropy_nats": 4.519320480525494
+      },
+      "student": {
+        "ppl": 1068.0613651580065,
+        "entropy_nats": 4.796793408691883
+      },
+      "student_over_teacher": {
+        "point": 8.301132836870744,
+        "ci95": [
+          6.600991246158772,
+          10.48986626305304
+        ]
+      },
+      "teacher_over_ar": {
+        "point": 1.4262039844856107,
+        "ci95": [
+          1.1102992744076976,
+          1.8309058896469437
+        ]
+      },
+      "excess_student_nll_over_teacher": 2.1163919918591043,
+      "fraction_of_student_ar_log_ppl_gap_between_student_teacher": 0.8563505871659829
+    }
+  },
+  "hybrid_32": {
+    "teacher_first": {
+      "ppl": 747.2895144575336,
+      "entropy_nats": 4.778079986572266,
+      "ratio_vs_student": {
+        "point": 0.5362150566689156,
+        "ci95": [
+          0.4511462373341886,
+          0.633452255880505
+        ]
+      },
+      "fraction_of_student_teacher_nll_gap_closed": 0.3451278773077653
+    },
+    "teacher_last": {
+      "ppl": 597.7258709435314,
+      "entropy_nats": 4.846396841108799,
+      "ratio_vs_student": {
+        "point": 0.4288961715100779,
+        "ci95": [
+          0.3972500429177114,
+          0.46290535239666847
+        ]
+      },
+      "fraction_of_student_teacher_nll_gap_closed": 0.468798672393415
+    },
+    "teacher_last_over_teacher_first": {
+      "point": 0.7998585011291441,
+      "ci95": [
+        0.6685618978809817,
+        0.959561179672035
+      ]
+    }
+  }
+}

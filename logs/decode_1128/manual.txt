@@ -1,0 +1,37 @@
+Loading CRC_default/1.1
+sge_access_list.5
+sge_accounting.5
+sge_aliases.5
+sge_amd.5
+sge_bootstrap.5
+sge_calendar_conf.5
+sge_checkpoint.5
+sge_complex.5
+sge_conf.5
+sge_diagnostics.5
+sge_host_aliases.5
+sge_host_conf.5
+sge_hostgroup.5
+sge_intel.5
+sge_job_class.5
+sge_jsv.5
+sge_licensing.5
+sge_nvidia.5
+sgepasswd.5
+sge_path_map.5
+sge_pe.5
+sge_pe_hostfile.5
+sge_preemption.5
+sge_priority.5
+sge_project.5
+sge_qstat.5
+sge_queue_conf.5
+sge_reporting.5
+sge_request.5
+sge_resource_map.5
+   [-binding [env|pe|set] exp|lin|str]      binds job to processor cores
+   [-l resource_list]                       request the given resources
+   [-masterl resource_list]                 request the given resources for the master task of a parallel job
+   [-mbind mbind_string]                    specifies a memory binding strategy (lx-amd64 only)
+   [-petask stepped_slot_range_list]        request task specific resources (combines with -l and -q)
+resource_list           resource[=value][,resource[=value],...]

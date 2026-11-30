@@ -1,0 +1,19 @@
+{
+  "backend": "NumPy float64",
+  "cases": [
+    {
+      "seed": 11,
+      "tokens": 256,
+      "tokens_per_block": 64,
+      "max_abs_error": 3.1086244689504383e-15,
+      "within_block_only_max_abs_error": 2.6910526086514945
+    },
+    {
+      "seed": 12,
+      "tokens": 256,
+      "tokens_per_block": 64,
+      "max_abs_error": 3.774758283725532e-15,
+      "within_block_only_max_abs_error": 3.0305747067245425
+    }
+  ]
+}

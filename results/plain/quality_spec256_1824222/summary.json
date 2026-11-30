@@ -1,0 +1,75 @@
+{
+  "job": 1824222,
+  "sequences_per_setting": 64,
+  "generated_length": 256,
+  "method": "T=1, full categorical sampling, no early EOS stop. GPT-2 Large scores tokens 2 through 256. Independent sequence bootstrap for PPL ratios: 20000 replicates, seed 1126. Intervals are per comparison. Student passes include the initial content-token pass. AR passes count target verifications.",
+  "ar": {
+    "ppl": 90.21467660483744,
+    "ppl_ci95": [
+      77.84001243307796,
+      104.80833525968339
+    ],
+    "entropy_nats": 4.892217203974724,
+    "model_calls_per_seq": 144.171875,
+    "seed_group_ppl": [
+      93.38752837406417,
+      87.1496228309616
+    ]
+  },
+  "student": {
+    "16": {
+      "ppl": 1849.3680683436914,
+      "ppl_ci95": [
+        1655.2041451272519,
+        2071.204416519386
+      ],
+      "entropy_nats": 4.930672235786915,
+      "model_calls_per_seq": 17.0,
+      "seed_group_ppl": [
+        1900.1605024445998,
+        1799.9333465826476
+      ],
+      "ratio_to_ar": 20.49963640001039,
+      "ratio_ci95": [
+        16.992161905496772,
+        24.758595419883733
+      ]
+    },
+    "32": {
+      "ppl": 1393.6376928687166,
+      "ppl_ci95": [
+        1213.2364153743656,
+        1595.625248565483
+      ],
+      "entropy_nats": 4.885685998946428,
+      "model_calls_per_seq": 33.0,
+      "seed_group_ppl": [
+        1401.2288450792096,
+        1386.0876656979224
+      ],
+      "ratio_to_ar": 15.448015171336188,
+      "ratio_ci95": [
+        12.606023133892231,
+        18.891582551064868
+      ]
+    },
+    "128": {
+      "ppl": 1068.0613651580074,
+      "ppl_ci95": [
+        915.0887170496687,
+        1248.7263538846314
+      ],
+      "entropy_nats": 4.796793408691883,
+      "model_calls_per_seq": 129.0,
+      "seed_group_ppl": [
+        1140.2898268248903,
+        1000.4080128642302
+      ],
+      "ratio_to_ar": 11.839108727689398,
+      "ratio_ci95": [
+        9.588170707734262,
+        14.613333075183373
+      ]
+    }
+  }
+}

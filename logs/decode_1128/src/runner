@@ -1,0 +1,32 @@
+set -euo pipefail
+cd /groups/tjung/jzhao7/fhe-dlm
+export HF_HOME="$PWD/hf-cache" HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH="$GRID_SRC:$PWD/scripts" PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1 OMP_NUM_THREADS=3
+export PY=/groups/tjung/jzhao7/conda-envs/fhedlm/bin/python
+export OUT="$PWD/results/plain/decode_1128_work"
+mkdir -p "$OUT"
+echo "job=$JOB_ID at $(date -Is) allocation=${SGE_HGR_gpu_card:-unset} visible=${CUDA_VISIBLE_DEVICES:-unset}"; echo "$$ grid $JOB_ID" >> logs/pids.txt
+cards=$(timeout -s KILL 90 nvidia-smi --query-gpu=pci.bus_id,uuid --format=csv,noheader) || exit 99
+uuid=$(awk -F', ' -v bus="$GRID_BUS" 'index(toupper($1),bus) {print $2}' <<< "$cards")
+[[ "$uuid" == GPU-* ]] || { echo "exit 99 missing assigned bus $GRID_BUS"; exit 99; }
+export CUDA_VISIBLE_DEVICES="$uuid"
+timeout -s KILL 90 "$PY" -c 'import torch; x=torch.ones(1,device="cuda"); print("cuda",x.item())' || { echo "exit 99"; exit 99; }
+echo "using $GRID_BUS $uuid"
+run() {
+  local name="$1" batch="$2"; shift 2
+  local logfile="$OUT/$name.$JOB_ID.log" rc
+  echo "run $name $(date -Is)"
+  "$PY" "$GRID_SRC/decode_grid.py" "$@" --batch "$batch" --out "$OUT/$name.json" > "$logfile" 2>&1 &
+  local pid=$!; echo "$pid $name $JOB_ID" >> logs/pids.txt
+  if wait "$pid"; then return 0; else rc=$?; fi
+  tail -8 "$logfile"
+  if grep -qiE 'OutOfMemoryError|out of memory' "$logfile"; then
+    echo "OOM $name retry batch $((batch/2))"
+    "$PY" "$GRID_SRC/decode_grid.py" "$@" --batch "$((batch/2))" --out "$OUT/$name.retry.json" > "$logfile.retry" 2>&1 &
+    pid=$!; echo "$pid $name retry $JOB_ID" >> logs/pids.txt
+    if wait "$pid"; then return 0; fi
+    if grep -qiE 'OutOfMemoryError|out of memory' "$logfile.retry"; then echo "SKIP OOM $name"; return 0; fi
+  fi
+  return "$rc"
+}
+source "$GRID_PLAN"
+echo "FINISHED $JOB_ID $(date -Is)"

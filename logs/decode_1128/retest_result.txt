@@ -1,0 +1,4 @@
+Loading CRC_default/1.1
+batch 64 64
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 32, 'draft': 0, 'top_p': 1.0, 'temp': 1.0, 'n': 64, 'seed': 11, 'batch': 64, 'repro': True, 'legacy': False} 177.63490761439343
+-rw-r--r--+ 1 jzhao7 jzhao7 1018K Oct 15 12:19 hf-cache/hub/models--openai-community--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e/vocab.json

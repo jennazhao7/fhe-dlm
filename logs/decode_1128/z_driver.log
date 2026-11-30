@@ -1,0 +1,435 @@
+12:57 CST BR-Z • Submitted jobs 1833159, 1833161. The 256-call point uses the G1a overlap policy if all three required temperatures-one points miss H*. Apply at most one extension and never extrapolate.
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833159 1.00001 fhedlm_gri jzhao7       r     11/28/2026 13:57:01 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1833161 1.00001 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+job=1833159 at 2026-11-28T13:57:03-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+  with torch.cuda.amp.autocast(enabled=False):
+batch 16 128
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+/groups/tjung/jzhao7/fhe-dlm/hf-cache/modules/transformers_modules/60054720485e8aa080d5d2f3eaebafe1b829afb9/modeling_mdlm_2.py:303: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args
+  with torch.cuda.amp.autocast(enabled=False):
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833159 1.00001 fhedlm_gri jzhao7       r     11/28/2026 13:57:01 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1833161 1.00001 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+job=1833159 at 2026-11-28T13:57:03-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+batch 16 128
+batch 32 128
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+  with torch.cuda.amp.autocast(enabled=False):
+batch 16 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833159 1.00002 fhedlm_gri jzhao7       r     11/28/2026 13:57:01 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1833161 1.00002 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+job=1833159 at 2026-11-28T13:57:03-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+batch 48 128
+batch 64 128
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 16 128
+batch 32 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833159 1.00002 fhedlm_gri jzhao7       r     11/28/2026 13:57:01 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1833161 1.00002 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+job=1833159 at 2026-11-28T13:57:03-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+batch 80 128
+batch 96 128
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 16 128
+batch 32 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833159 1.00003 fhedlm_gri jzhao7       r     11/28/2026 13:57:01 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1833161 1.00003 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+START {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False}
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 32 128
+batch 48 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833159 1.00003 fhedlm_gri jzhao7       r     11/28/2026 13:57:01 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1833161 1.00003 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+START {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False}
+batch 16 128
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 48 128
+batch 64 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833159 1.00004 fhedlm_gri jzhao7       r     11/28/2026 13:57:01 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1833161 1.00004 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+batch 32 128
+batch 48 128
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 64 128
+batch 80 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833159 1.00004 fhedlm_gri jzhao7       r     11/28/2026 13:57:01 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1833161 1.00004 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+batch 96 128
+batch 112 128
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 80 128
+batch 96 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50005 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 80 128
+batch 96 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50005 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 96 128
+batch 112 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50005 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 256, 'draft': 0, 'top_p': 0.95, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 45.99572148917872
+START {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 256, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False}
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50006 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+START {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 256, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False}
+batch 16 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50006 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 16 128
+batch 32 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50006 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 16 128
+batch 32 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50007 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 32 128
+batch 48 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50008 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 48 128
+batch 64 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50008 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 64 128
+batch 80 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50008 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 80 128
+batch 96 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833161 1.50007 fhedlm_gri jzhao7       r     11/28/2026 13:57:11 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+job=1833161 at 2026-11-28T13:57:12-05:00 allocation=gpu2 visible=unset
+cuda 1.0
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+batch 80 128
+batch 96 128
+
+== 1833159
+run z_teacher256_full 2026-11-28T13:57:09-05:00
+run z_ar16 2026-11-28T14:02:20-05:00
+FINISHED 1833159 2026-11-28T14:05:53-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'ar_spec', 'checkpoint': None, 'sampler': 'ar_spec', 'steps': 0, 'draft': 16, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 27.31015351178215
+== 1833161
+using 86:00.0 GPU-19948487-5ddd-9309-1bdc-1af0b14cc22e
+run z_teacher256_truncated 2026-11-28T13:57:18-05:00
+FINISHED 1833161 2026-11-28T14:17:51-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 256, 'draft': 0, 'top_p': 0.9, 'temp': 1.0, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 26.28198421703897
+
+Retrieved 33 files
+13:18 CST Z overlap • At 256 calls, H range 3.832–4.300 misses H* = 4.701. Apply the single extension --top-p 1 --temperature 1.1.
+/groups/tjung/jzhao7/fhe-dlm/scratch/decodegrid_zmGIr6/plans/zext_bfba1f13df3e.new: OK
+Your job 1833509 ("fhedlm_grid") has been submitted
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833509 0.50008 fhedlm_gri jzhao7       r     11/28/2026 14:18:07 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833509
+job=1833509 at 2026-11-28T14:18:09-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_extension 2026-11-28T14:18:13-05:00
+/groups/tjung/jzhao7/fhe-dlm/hf-cache/modules/transformers_modules/60054720485e8aa080d5d2f3eaebafe1b829afb9/modeling_mdlm_2.py:303: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args
+  with torch.cuda.amp.autocast(enabled=False):
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833509 0.87721 fhedlm_gri jzhao7       r     11/28/2026 14:18:07 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833509
+job=1833509 at 2026-11-28T14:18:09-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_extension 2026-11-28T14:18:13-05:00
+  with torch.cuda.amp.autocast(enabled=False):
+batch 16 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833509 0.98890 fhedlm_gri jzhao7       r     11/28/2026 14:18:07 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833509
+job=1833509 at 2026-11-28T14:18:09-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_extension 2026-11-28T14:18:13-05:00
+batch 32 128
+batch 48 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833509 1.08166 fhedlm_gri jzhao7       r     11/28/2026 14:18:07 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833509
+job=1833509 at 2026-11-28T14:18:09-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_extension 2026-11-28T14:18:13-05:00
+batch 64 128
+batch 80 128
+
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1833509 1.25235 fhedlm_gri jzhao7       r     11/28/2026 14:18:07 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+== 1833509
+job=1833509 at 2026-11-28T14:18:09-05:00 allocation=gpu1 visible=unset
+cuda 1.0
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_extension 2026-11-28T14:18:13-05:00
+batch 80 128
+batch 96 128
+
+== 1833509
+using 2F:00.0 GPU-7dee4b57-c6eb-a866-627e-1191c65bf29d
+run z_teacher256_extension 2026-11-28T14:18:13-05:00
+FINISHED 1833509 2026-11-28T14:23:20-05:00
+Loading CRC_default/1.1
+batch 128 128
+DONE {'arm': 'teacher', 'checkpoint': None, 'sampler': 'fixedk', 'steps': 256, 'draft': 0, 'top_p': 1.0, 'temp': 1.1, 'n': 128, 'seed': 5000, 'batch': 16, 'repro': False, 'legacy': False} 427.4318368531262
+
+Retrieved 34 files
+Terminal data ready.

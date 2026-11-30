@@ -248,7 +248,7 @@ def masked_nll(m, data, ratio, bs, seed):
 
 
 @torch.no_grad()
-def sample(m, n, L, steps, seed):
+def sample(m, n, L, steps, seed, observe_step=None):
     """MDLM ancestral sampler, linear schedule: at t -> s each masked position
     is revealed with prob (t - s) / t, drawing from p(x0 | x_t)."""
     g = torch.Generator(device=DEV).manual_seed(seed)
@@ -262,6 +262,8 @@ def sample(m, n, L, steps, seed):
         lg[:, BOS] = -float("inf")
         x[:, 0] = torch.multinomial(lg.softmax(-1), 1, generator=g)[:, 0]
     for k in range(steps, 0, -1):
+        if observe_step is not None:
+            observe_step(k, x)
         t, s_ = k / steps, (k - 1) / steps
         probs = forward_logits(m, x).float().softmax(-1)
         x0 = torch.multinomial(probs.view(-1, probs.shape[-1]), 1, generator=g).view(n, L)

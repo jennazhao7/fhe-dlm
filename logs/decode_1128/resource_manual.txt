@@ -1,0 +1,156 @@
+Loading CRC_default/1.1
+89-\f[C]<value>::<multiplier>[<additional_params>]\f[R] is a valid syntax, but
+90-qconf \-se will omit the empty topology mask and display only
+91-\f[C]<value>:<multiplier>[<additional_params>]\f[R].
+92:.SS Requesting RSMAP Complexes
+93-.PP
+94:RSMAP complexes can either be requested with only an integer (the scheduler will
+95-then assign the next free id(s) to the job) or with an additional expression
+96-(see \f[B]STRING\f[R] in sge_complex(5)).
+97:The scheduler will then assign the next free id(s) that match the requested
+98-expression.
+99:Additional parameters can be added to the request in square brackets.
+100-The syntax is:
+101-.IP
+102-.nf
+103-\f[C]
+104-    <name>=<amount>[<additional_params>]
+105-
+106-    or
+107-
+108-    <name>=<amount>(<expression>)[<additional_params>]
+109-\f[R]
+110-.fi
+111-.PP
+112:Multiple requests for the same complex can be combined with \f[C]&\f[R].
+113:A job with such a combined request will only be scheduled if all sub\-requests
+114-can be fulfilled:
+115-.IP
+116-.nf
+117-\f[C]
+118-    <name>=<amount>(<expression>)&<amount2>(<expression2>)
+119-\f[R]
+120-.fi
+121-.SS XOR Operator
+122-.PP
+123-RSMAP complexes support the XOR operator (see sge_types(1)).
+124:Jobs requesting a RSMAP complex with XOR operator will only get ids assigned
+125-that either match the left operand or the right operand, but no combination of
+126-them.
+127:If no operand is given, the next free id that is available in the requested
+128-amount is chosen.
+129-The syntax is:
+130-.IP
+131-.nf
+132-\f[C]
+133-    <name>=<amount>(\[ha])
+134-
+135-    or
+136-
+137-    <name>=<amount>(<expression>\[ha]<expression>)
+138-\f[R]
+139-.fi
+--
+153-.PP
+154-Examples:
+155-.IP "1)" 3
+156:Requests two ids of the complex \[lq]tape_drive\[rq].
+157-Either three ids \[lq]drive1\[rq] or three ids \[lq]drive2\[rq] need to be
+158-available and will be assigned.
+159-No combination of different ids is possible.
+160-.RS 4
+161-.IP
+162-.nf
+163-\f[C]
+164: qsub \-l tape_drive=3(drive1\[ha]drive2) ...
+165-\f[R]
+166-.fi
+167-.RE
+168-.IP "2)" 3
+169:Requests two ids of the complex \[lq]tape_drive\[rq] with the \f[B]per Job\f[R]
+170-XOR and wildcards within the expressions.
+171-All tasks on all hosts will either get ids matching \[lq]drive1*\[rq] or id
+172-matching \[lq]drive2*\[rq] assigned (e.g.\ \[lq]drive1 drive1\[rq] or
+173-\[lq]drive1a drive1b\[rq] \&...).
+174-.RS 4
+175-.IP
+176-.nf
+177-\f[C]
+178: qsub \-l tape_drive=2(drive1*\[ha]\[ha]drive2*) \-pe my_pe 2 ...
+179-\f[R]
+180-.fi
+181-.RE
+182-.IP "3)" 3
+183:Requests two ids of the complex \[lq]gpu\[rq], both need to have the same value.
+184-.RS 4
+185-.IP
+186-.nf
+187-\f[C]
+188: qsub \-l gpu=2(\[ha]) ...
+189-\f[R]
+190-.fi
+191-.RE
+192-.PP
+193-\f[B]NOTE:\f[R] The XOR operator can only be used with RSMAP complexes.
+194-When used with other complex types (e.g.\ \f[B]RESTRING\f[R]), it will be
+195-interpreted as a regular character and has no special effect.
+196-.SS Environment Variables
+197-.PP
+198-Jobs with assigned resource maps have set the environment variable
+199-\f[C]SGE_HGR_<name>=<id_list>\f[R], in order to determine which ids where
+200-selected.
+--
+220-.PP
+221-\f[C]complex_values GPU=2(GPU0:SccCC GPU1:SCCcc)\f[R].
+222-.PP
+223:When the job requests \f[C]\-l GPU=1\f[R] and the scheduler selects
+224-\f[C]GPU0\f[R], the job gets bound to the third and fourth core of the host.
+225-If \f[C]GPU1\f[R] is selected, the job is automatically bound to the first and
+226-second core of the execution host.
+227-.PP
+228-\f[B]NOTE:\f[R] In order for this feature to work correctly, the topology masks
+229-must have the same amount of sockets and cores as the actual host topology.
+230-.SS Device Mapping
+231-.PP
+232-A RSMAP id can be mapped to a device with the optional parameter
+233-\f[C]device\f[R].
+234-If cgroups are enabled and the parameter \f[C]devices\f[R] is set, Altair Grid
+235-Engine will block access to these devices and allow the job only access to the
+--
+250-.SH EXAMPLES
+251-.IP "1)" 3
+252-Defines a complex \[lq]gpu\[rq] with two ids \[lq]gpu0\[rq] and \[lq]gpu1\[rq]
+253:and submits a job that requests one gpu.
+254-.RS 4
+255-.IP
+256-.nf
+257-\f[C]
+258- qconf \-me <host>
+259-     ...
+260-     complex_values gpu=2(gpu0 gpu1)
+261-
+262-
+263: qsub \-l gpu=1 ...
+264-\f[R]
+265-.fi
+266-.RE
+267-.IP "2)" 3
+268-Defines the same complex as in 1), but maps the ids to the NVIDIA GPUs 0 and 1
+269-and their corresponding devices.
+270-.RS 4
+271-.IP
+272-.nf
+273-\f[C]
+274- qconf \-me <host>
+275-     ...
+--
+280-.RE
+281-.IP "3)" 3
+282-Defines a complex \[lq]port\[rq] with 65535 ids/ports and submits a job that
+283:requests one port, either 443 or 1024.
+284-.RS 4
+285-.IP
+286-.nf
+287-\f[C]
+288- qconf \-me <host>
+289-     ...

@@ -1,0 +1,11 @@
+Loading CRC_default/1.1
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832781 1.50000 fhedlm_gri jzhao7       r     11/28/2026 12:33:30 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+   1832782 1.50000 fhedlm_gri jzhao7       r     11/28/2026 12:33:32 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+Loading CRC_default/1.1
+Loading CRC_default/1.1
+job=1832781 at 2026-11-28T12:33:32-05:00 allocation=gpu1 visible=unset
+Loading CRC_default/1.1
+Loading CRC_default/1.1
+job=1832782 at 2026-11-28T12:33:34-05:00 allocation=gpu2 visible=unset

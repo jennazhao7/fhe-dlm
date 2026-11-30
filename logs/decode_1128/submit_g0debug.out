@@ -1,0 +1,5 @@
+/groups/tjung/jzhao7/fhe-dlm/scratch/decodegrid_zmGIr6/plans/g0debug_c7e6eeb47337.new: OK
+job-ID     prior   name       user         state submit/start at     queue                          jclass                         slots ja-task-ID 
+------------------------------------------------------------------------------------------------------------------------------------------------
+   1832786 1.50000 ci_overnig jzhao7       r     11/28/2026 12:35:45 gpu@qa-rtx6k-019.crc.nd.edu                                       4        
+Your job 1832790 ("fhedlm_grid") has been submitted

@@ -1,0 +1,9 @@
+run teach32 16 --arm teacher --passes 32
+run ar_primary 16 --arm ar_spec --draft-size 4
+run teach64 16 --arm teacher --passes 64
+run teach128 16 --arm teacher --passes 128
+run tea_ancestral 16 --arm teacher --sampler ancestral --passes 32
+run ar_plain 16 --arm ar_plain
+run ar_d2 16 --arm ar_spec --draft-size 2
+run ar_d8 16 --arm ar_spec --draft-size 8
+run teach16 16 --arm teacher --passes 16

@@ -1,0 +1,3 @@
+run ext_teacher_fixedk_64 16 --arm teacher --sampler fixedk --passes 64 --temperature 1.1 --top-p 1
+run ext_teacher_ancestral_32 16 --arm teacher --sampler ancestral --passes 32 --temperature 1.1 --top-p 1
+run ext_teacher_fixedk_32 16 --arm teacher --sampler fixedk --passes 32 --temperature 1.1 --top-p 1
