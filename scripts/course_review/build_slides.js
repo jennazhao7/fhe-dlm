@@ -39,6 +39,7 @@ const r2 = (v) => v.point.toFixed(2);
 
 // ---------------------------------------------------------------- style (from the proposal deck)
 const INK = '171717', BLUE = '254B69', ORANGE = '303030', ORANGE2 = '666666', MUTED = '555555';
+const GREY_LINE = '9B9B9B';
 const BG = 'FFFFFF', CARD = 'FFFFFF', BLUEFILL = 'FFFFFF', ORFILL = 'FFFFFF', SAND = 'FFFFFF';
 const FONT = 'Arial';
 const pres = new pptxgen();
@@ -213,7 +214,7 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
 // ---------------------------------------------------------------- 11 all blocks
 {
   const s = content('4 · Key findings', 'All-block quality depends on timing and calibration',
-    `About 90 seconds. To matter, the server gate has to work in all twelve blocks, so I ran four prespecified tests on fresh seeds. Test 1 failed for a reason worth knowing: my calibration sampled every 16th position and sampled only one of the twelve conditioning tokens. Their gate inputs reach ${AB.v1 ? '1.56' : ''} times the fitted interval, and a degree-15 polynomial explodes there; the server cannot clip under encryption. Covering them in test 2 fixed the range but made the polynomial less accurate on ordinary positions, and nothing passed. Test 3 found that degree 15 in all blocks for the last eight rounds passes. Test 4 lets the client compute those twelve positions exactly, which costs no extra exchange because the client already sees them for attention. ` + (best ? `The lowest exchange count among passing schedules saves ${EX - best.x.exchanges} of ${EX} exchanges per generation.` : ''));
+    `About 75 seconds. I ran four prespecified tests on fresh seeds with the gate replaced in all twelve blocks. Test 1 failed because my calibration sampled only one of the twelve conditioning tokens. Their gate inputs reach ${AB.v1 ? '1.56' : ''} times the fitted interval, and a degree-15 polynomial explodes there; the server cannot clip under encryption. Covering them in test 2 fixed the range but made the polynomial less accurate on ordinary positions, and nothing passed. Test 3 found that degree 15 in all blocks for the last eight rounds passes. Test 4 lets the client compute those twelve positions exactly, which costs no extra exchange because the client already sees them for attention. ` + (best ? `The lowest exchange count among passing schedules saves ${EX - best.x.exchanges} of ${EX} exchanges per generation.` : ''));
   const lines = [
     'Test 1: calibration missed the conditioning tokens; all failed (not shown).',
     'Test 2: calibration covers them; none passed.',
@@ -228,10 +229,37 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
   s.addText(`Exact ELF-B: ${EX.toLocaleString('en-US')} exchanges per generation. Perplexity ratio vs exact (upper 95% bound in parentheses).`, { x: 4.95, y: 6.35, w: 7.75, h: 0.55, fontFace: FONT, fontSize: 11, color: MUTED, margin: 0, valign: 'top', isTextBox: true });
 }
 
+// ---------------------------------------------------------------- 12 discussion: AR vs diffusion
+{
+  const s = content('Discussion', 'Why diffusion differs from an autoregressive transformer',
+    'About 35 seconds. In an autoregressive model, choosing a discrete token at every step rounds away small approximation errors, so prior systems only needed each pass to be accurate enough. The KV cache is the exception, since it is reused. ELF carries a continuous state from round to round, so nothing rounds the error away and it grows. That is why a gate that is about one percent accurate per pass can still fail over 32 rounds, and why the safe place to approximate is late.');
+  table(s, ['', 'Autoregressive transformer', 'Continuous diffusion (ELF-B)'], [
+    ['Passes', 'One per token, over the prefix', `${32} passes, each over the whole sequence`],
+    ['Carried between steps', 'A sampled token (discrete)', 'A continuous latent state'],
+    ['Approximation error', 'Mostly removed when the token is chosen', `Kept and amplified: ${pct(TR['32first'][0].point, 2)} → ${pct(Q['32first'].relative_final_rms.point)}`],
+    ['Natural client step', 'Every token (sampling)', 'Only at the final decoder'],
+    ['Where approximation is safe', 'About the same at every step', 'Late rounds'],
+  ], { colW: [3.1, 4.3, 4.7], size: 16, rowH: 0.62, y: 1.8 });
+  note(s, 'Autoregressive: make each pass accurate enough. Diffusion: budget the error over the whole trajectory.', 6.15, { size: 18, bold: true });
+}
+
+// ---------------------------------------------------------------- 13 discussion: round trips
+{
+  const AR = 1024 * 12 * 4;
+  const s = content('Discussion', 'Fewer round trips, but errors compound',
+    `About 35 seconds. The trade-off runs the other way for communication. With the same four exchanges per block, an autoregressive model needs one pass per token, so about ${AR.toLocaleString('en-US')} sequential exchanges for 1,024 tokens. ELF needs ${EX.toLocaleString('en-US')} in total, about one and a half per token, because each pass handles every position. These are projections from the measured per-block protocol. The price is the compounding error we just saw, which is why the client stays involved early and steps back late.`);
+  box(s, X0, 1.85, 5.85, 2.3, { title: 'Autoregressive, 1,024 tokens', line: GREY_LINE, titleColor: INK, size: 18, body: [`≈ ${AR.toLocaleString('en-US')} exchanges`, '1,024 passes × 12 blocks × 4, one after another'] });
+  box(s, 6.85, 1.85, 5.85, 2.3, { title: 'ELF-B, 1,024 tokens', line: BLUE, size: 18, body: [`${EX.toLocaleString('en-US')} exchanges (${best ? best.x.exchanges.toLocaleString('en-US') : EX} with the late polynomial)`, '32 rounds × 12 blocks × 4, plus the decoder call'] });
+  box(s, X0, 4.3, W, 1.5, { line: null, size: 17, gap: 8, body: [
+    'Diffusion buys about 30× fewer round trips with full-sequence passes and an error that compounds across rounds.',
+    'Implication: keep the client in the early rounds and at large activations; let the server approximate late.'] });
+  note(s, 'Same 4-exchange block protocol in both; projected counts, not measured end to end.', 6.3, { color: MUTED, size: 12 });
+}
+
 // ---------------------------------------------------------------- 12 answers
 {
   const s = content('5 · Conclusions', 'Client exchanges and error across rounds',
-    'About 55 seconds. Question 1: per block, the server can take the gate and save one of four exchanges. In the full model three schedules confined to the last eight rounds passed, which saves 96 of 1,584 exchanges; every design that used it in all 32 rounds failed. And the fit has to respect the rare large activations. Question 2: yes, errors compound, mostly in the late rounds. But fidelity and quality are different: diverged samples scored as well as the originals.');
+    'About 40 seconds. Question 1: per block, the server can take the gate and save one of four exchanges; in the full model only schedules confined to the last eight rounds passed, saving 96 of 1,584 exchanges, and the fit has to respect the rare large activations. Question 2: yes, errors compound, mostly in the late rounds, although diverged samples still scored as well as the originals.');
   box(s, X0, 1.8, 5.85, 3.6, { title: 'Question 1: minimum client assistance', line: BLUE, size: 17, body: [
     'Per block: 4 → 3 exchanges. Degree 15 cuts block error from 14.8% to 0.9%.',
     best ? `Three late schedules passed. Projected exchanges fell from ${EX.toLocaleString('en-US')} to ${best.x.exchanges.toLocaleString('en-US')} (6%).` : 'Whole model: no all-block schedule passed; the late block-1 schedule did.',
