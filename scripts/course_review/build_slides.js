@@ -59,12 +59,12 @@ function content(kicker, title, notes) {
   return s;
 }
 let n_slide = 2;
-function box(s, x, y, w, h, { fill = CARD, line = BLUE, dash = undefined, title, titleColor, body, size = 15, bodyColor = INK, gap = 2 } = {}) {
+function box(s, x, y, w, h, { fill = CARD, line = BLUE, dash = undefined, title, titleColor, body, size = 15, bodyColor = INK, gap = 10 } = {}) {
   s.addShape(pres.shapes.LINE, { x: x + 0.2, y: y + .02, w: w - .4, h: 0, line: { color: '9B9B9B', width: .7 } });
   const parts = [];
   if (title) parts.push({ text: title, options: { bold: true, color: titleColor || line || INK, fontSize: size + 1, breakLine: true } });
-  if (body) (Array.isArray(body) ? body : [body]).forEach((b, i, arr) => parts.push({ text: b, options: { color: bodyColor, fontSize: size, breakLine: i < arr.length - 1, paraSpaceBefore: i === 0 ? (title ? 4 : 0) : gap } }));
-  s.addText(parts, { x: x + 0.2, y: y + 0.12, w: w - 0.4, h: h - 0.24, fontFace: FONT, valign: 'top', margin: 0, isTextBox: true });
+  if (body) (Array.isArray(body) ? body : [body]).forEach((b, i, arr) => parts.push({ text: b, options: { color: bodyColor, fontSize: size, breakLine: i < arr.length - 1, paraSpaceBefore: i === 0 ? (title ? 8 : 0) : gap } }));
+  s.addText(parts, { x: x + 0.2, y: y + 0.12, w: w - 0.4, h: h - 0.24, fontFace: FONT, valign: 'top', margin: 0, lineSpacingMultiple: 1.12, isTextBox: true });
 }
 function table(s, head, rows, { x = X0, y = 1.75, w = W, colW, size = 14, hl = [], rowH = 0.48 } = {}) {
   const noRule = { type: 'none' };
@@ -81,7 +81,7 @@ function table(s, head, rows, { x = X0, y = 1.75, w = W, colW, size = 14, hl = [
 
 }
 function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}) {
-  s.addText(text, { x: X0, y, w: W, h, fontFace: FONT, fontSize: size, color, bold, margin: 0, valign: 'top', isTextBox: true });
+  s.addText(text, { x: X0, y, w: W, h, fontFace: FONT, fontSize: size, color, bold, margin: 0, valign: 'top', lineSpacingMultiple: 1.12, isTextBox: true });
 }
 
 // ---------------------------------------------------------------- 1 title
@@ -131,7 +131,7 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
     ['Non-interactive HE', 'THE-X, NEXUS', 'Polynomial approximations on the server', 'No'],
     ['Encrypted image diffusion', 'Song et al. (ICLR 2026)', 'Approximate, correct with an unconditional score', 'Image denoising'],
     ['This project', 'ELF-B text diffusion', 'Choose per gate and per round: client or polynomial', 'Yes, 32 rounds'],
-  ], { colW: [2.8, 2.8, 4.5, 2.0], size: 15, hl: [4] });
+  ], { colW: [2.8, 2.8, 4.5, 2.0], size: 15, hl: [4], rowH: 0.7 });
 }
 
 // ---------------------------------------------------------------- 5 approach
@@ -151,10 +151,9 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
 {
   const s = content('3 · Evaluation', 'Evaluation data, baselines and quality criteria',
     'About 40 seconds. There is no external dataset: the proposal is about unconditional generation, so I generate 1,024-token texts from the OpenWebText checkpoint. Every comparison is paired. The same seed gives the same noise in both arms, so the only difference is the gate. Quality is perplexity under two independent judges, GPT-2 Large as in the ELF paper and Qwen2.5-1.5B, plus entropy to catch boring text. Before each confirmatory test I wrote down the pass rule.');
-  box(s, X0, 1.8, 3.9, 3.6, { title: 'Data', line: BLUE, size: 16, body: ['ELF-B trained on OpenWebText', 'Generated 1,024-token texts, 8 or 32 rounds', 'Paired noise: same seed, same draws in every arm', '64 seeds + 5 × 32 fresh seeds'] });
-  box(s, 4.7, 1.8, 3.9, 3.6, { title: 'Cost', line: ORANGE2, titleColor: ORANGE, size: 16, body: ['Client exchanges', 'Ciphertext bytes, both directions', 'Server and client time', 'Multiplicative levels; bootstraps', 'Baseline: client gate'] });
-  box(s, 8.8, 1.8, 3.9, 3.6, { title: 'Quality', line: BLUE, size: 16, body: ['Perplexity ratio to exact ELF under GPT-2 Large and Qwen2.5-1.5B', 'Unigram entropy, repeats', 'Latent error, token agreement'] });
-  note(s, 'Pass rule, fixed before each test: both judges’ upper 95% bound on the perplexity ratio ≤\u00a01.10, and the lower 95% bound on entropy change ≥ −0.10\u00a0nats.', 5.75, { bold: true, size: 16 });
+  box(s, X0, 1.8, 3.9, 4.8, { title: 'Data', line: BLUE, size: 16, body: ['ELF-B trained on OpenWebText', 'Generated 1,024-token texts, 8 or 32 rounds', 'Paired noise: same seed, same draws in every arm', '64 seeds + 5 × 32 fresh seeds'] });
+  box(s, 4.7, 1.8, 3.9, 4.8, { title: 'Cost', line: ORANGE2, titleColor: ORANGE, size: 16, body: ['Client exchanges', 'Ciphertext bytes, both directions', 'Server and client time', 'Multiplicative levels; bootstraps', 'Baseline: client gate'] });
+  box(s, 8.8, 1.8, 3.9, 4.8, { title: 'Quality', line: BLUE, size: 16, body: ['Perplexity ratio to exact ELF under GPT-2 Large and Qwen2.5-1.5B', 'Unigram entropy, repeats', 'Latent error, token agreement', 'Pass: both judges’ upper bound ≤ 1.10, entropy drop ≤ 0.10 nats'] });
 }
 
 // ---------------------------------------------------------------- 7 encrypted block
@@ -170,7 +169,6 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
     ['Degree-15 gate', '16,384', String(P15.visits), P15.mib.toFixed(2) + ' MiB', P15.server.toFixed(0) + ' s', pct(P15.total, 1)],
   ], { colW: [2.6, 1.3, 1.5, 2.1, 2.0, 2.6], size: 15, hl: [3, 5] });
   note(s, `Degree 15 needs a larger ring: ${(P15.mib / m('quadratic', 'mib')).toFixed(1)}× the quadratic's traffic, but ${pct(1-P15.mib/E16.mib)} less than the client gate at the same ring.`, 5.16, { size: 16, h: 0.6 });
-  note(s, 'First block, four content positions, medians over 3 inputs.', 6.3, { color: MUTED, size: 12 });
 }
 
 // ---------------------------------------------------------------- 8 compounding
@@ -178,7 +176,7 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
   const s = content('4 · Key findings', 'Propagation of a block-1 gate error over 32 rounds',
     `About 65 seconds. This answers question 2. I changed the gate in block 1 only in the first of 32 rounds and then switched back. After that round the latent state differed by ${pct(TR['32first'][0].point, 2)}. By the end it differed by ${pct(Q['32first'].relative_final_rms.point)}, and only ${pct(Q['32first'].agreement.point)} of tokens matched. Applying the gate every round makes it worse. Most of the growth is in the last rounds, when the state commits to words. Both perplexity intervals include the exact-model value for the every-round block-1 test.`);
   s.addImage({ path: path.join(D, 'slide_error_growth.png'), x: X0, y: 1.7, w: 7.4, h: 4.9, altText: 'Latent error vs exact over 32 denoising rounds, block-1 quadratic in round 1 only and in every round, log scale' });
-  box(s, 8.4, 1.9, 4.3, 4.4, { line: null, size: 16, gap: 12, body: [
+  box(s, 8.4, 1.9, 4.3, 4.4, { line: null, size: 16, gap: 14, body: [
     `One change in round 1: latent error ${pct(TR['32first'][0].point, 2)} → ${pct(Q['32first'].relative_final_rms.point)} by round 32.`,
     `Tokens matching exact: ${pct(Q['32first'].agreement.point)} (round 1 only), ${pct(Q['32every'].agreement.point)} (every round).`,
     'Most of the growth is in the last rounds.',
@@ -194,8 +192,7 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
     ['All 32 rounds', pct(Q['32every'].agreement.point, 1), r3(Q['32every'].ppl_ratio), r3(QQ['32every'].ppl_ratio)],
     ['Rounds 25–32 only', pct(HOLD.agreement.point, 1), r3(HOLD.ppl_ratios.gpt), r3(HOLD.ppl_ratios.qwen)],
   ], { colW: [3.4, 2.4, 3.15, 3.15], size: 15, hl: [3] });
-  note(s, 'Perplexity relative to exact ELF-B on the same seeds, with 95% intervals. The rounds 25–32 schedule passed a prespecified test on 32 fresh seeds.', 4.1, { color: MUTED, size: 13 });
-  note(s, 'But in block 1 alone this saves only 8 of 128 exchanges. Does it hold when all twelve blocks change?', 5.0, { size: 17 });
+  note(s, 'But in block 1 alone this saves only 8 of 128 exchanges. Does it hold when all twelve blocks change?', 4.5, { size: 17 });
 }
 
 // ---------------------------------------------------------------- 10 per-block fits
@@ -205,7 +202,7 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
   const get = (kind, deg) => [...Array(12).keys()].map((b) => 100 * FITS.find((r) => r.kind === kind && r.degree === deg && r.block === b).gate_err);
   s.addImage({ path: path.join(D, 'slide_gate_fits.png'), x: X0, y: 1.7, w: 8.2, h: 4.95, altText: 'Held-out gate error by transformer block for four polynomial fits, log scale' });
   const w15 = get('wlsr', 15), q2 = get('quad_fixed', 2), c15 = get('cheb', 15);
-  box(s, 9.1, 1.9, 3.6, 4.4, { line: null, size: 16, gap: 12, body: [
+  box(s, 9.1, 1.9, 3.6, 4.4, { line: null, size: 16, gap: 14, body: [
     `Block-1 quadratic reused: ${Math.min(...q2).toFixed(0)}–${Math.max(...q2).toFixed(0)}% error.`,
     `Chebyshev interpolation, degree 15: ${Math.min(...c15).toFixed(0)}–${Math.max(...c15).toFixed(0)}%.`,
     `b²-weighted fit, degree 15: ${Math.min(...w15).toFixed(1)}–${Math.max(...w15).toFixed(1)}%.`] });
@@ -221,12 +218,11 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
   ];
   if (AB.v3) lines.push(`Test 3: degree 15 late ${AB.v3.arms.p15_late.passed_all ? 'passed' : 'failed'}.`);
   if (AB.v4) lines.push(`Test 4 (split): the client computes the 12 conditioning positions; degree 7 late ${AB.v4.arms.s7_late.passed_all ? 'now passes' : 'still fails'}.`);
-  box(s, X0, 1.7, 4.1, 3.9, { line: null, size: 15, gap: 12, body: lines });
+  box(s, X0, 1.7, 4.1, 3.9, { line: null, size: 15, gap: 14, body: lines });
   const show = ALL.filter((r) => r.v !== 'v1');
   const rows = show.map((r) => [r.v.slice(1), ARMLAB[r.a], r.x.exchanges.toLocaleString('en-US'), r2(r.x.ppl_ratio.gpt) + ' (≤' + r.x.ppl_ratio.gpt.ci95[1].toFixed(2) + ')', r2(r.x.ppl_ratio.qwen) + ' (≤' + r.x.ppl_ratio.qwen.ci95[1].toFixed(2) + ')', r.x.passed_all ? 'pass' : 'fail']);
   table(s, ['Test', 'Server gate in all 12 blocks', 'Exchanges', 'GPT-2 ratio', 'Qwen ratio', 'Rule'], rows,
     { x: 4.95, y: 1.7, w: 7.75, colW: [0.6, 2.75, 1.1, 1.25, 1.25, 0.8], size: 11, rowH: 0.42, hl: show.map((r, k) => (r.x.passed_all ? k + 1 : -1)).filter((k) => k > 0) });
-  s.addText(`Exact ELF-B: ${EX.toLocaleString('en-US')} exchanges per generation. Perplexity ratio vs exact (upper 95% bound in parentheses).`, { x: 4.95, y: 6.35, w: 7.75, h: 0.55, fontFace: FONT, fontSize: 11, color: MUTED, margin: 0, valign: 'top', isTextBox: true });
 }
 
 // ---------------------------------------------------------------- 12 discussion: AR vs diffusion
@@ -250,10 +246,9 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
     `About 35 seconds. The trade-off runs the other way for communication. With the same four exchanges per block, an autoregressive model needs one pass per token, so about ${AR.toLocaleString('en-US')} sequential exchanges for 1,024 tokens. ELF needs ${EX.toLocaleString('en-US')} in total, about one and a half per token, because each pass handles every position. These are projections from the measured per-block protocol. The price is the compounding error we just saw, which is why the client stays involved early and steps back late.`);
   box(s, X0, 1.85, 5.85, 2.3, { title: 'Autoregressive, 1,024 tokens', line: GREY_LINE, titleColor: INK, size: 18, body: [`≈ ${AR.toLocaleString('en-US')} exchanges`, '1,024 passes × 12 blocks × 4, one after another'] });
   box(s, 6.85, 1.85, 5.85, 2.3, { title: 'ELF-B, 1,024 tokens', line: BLUE, size: 18, body: [`${EX.toLocaleString('en-US')} exchanges (${best ? best.x.exchanges.toLocaleString('en-US') : EX} with the late polynomial)`, '32 rounds × 12 blocks × 4, plus the decoder call'] });
-  box(s, X0, 4.3, W, 1.5, { line: null, size: 17, gap: 8, body: [
+  box(s, X0, 4.3, W, 1.5, { line: null, size: 17, gap: 12, body: [
     'Diffusion buys about 30× fewer round trips with full-sequence passes and an error that compounds across rounds.',
     'Implication: keep the client in the early rounds and at large activations; let the server approximate late.'] });
-  note(s, 'Same 4-exchange block protocol in both; projected counts, not measured end to end.', 6.3, { color: MUTED, size: 12 });
 }
 
 // ---------------------------------------------------------------- 12 answers
