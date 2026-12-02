@@ -1255,6 +1255,14 @@ settings as job 1768812 (`--batch-enc 4`, full NTT):
   the ~10× fewer NTT operations, so what is left is mostly the ct×pt products
   and the syncs, not the encoding. Not yet run on 4 GPUs (2 cards work).
 
+**2026-12-02: all four cards work again** (node rebooted; `job_gpu_check.sh` job 1854031), so
+`job_e5_pass.sh` no longer skips any card by default (`E5_SKIP_BUS` empty). **Sparse encode on 4
+GPUs (job 1854036, `results/e5/sparse4g_stageB.json`, fully encrypted, `--batch-enc 16
+--sparse-enc`, 1 pass):** bit-exact at every encoder level; **678 s per pass (was 708 s)**, matvec
+373 → 342 s (`enc_s` 191 → 155 s), logit error 0.104, argmax 100%, KL 2.8e-5; 22.0 GB per card
+(unchanged), peak 21.6 GB. Job 1854037 (`gen16_s12`): a second 16-pass fully encrypted generation
+with the same flags and `--seed 12`, `--restart-vm`.
+
 ### Not done
 
 - The deep circuit holds 64 tokens in one ciphertext; L = 256 needs

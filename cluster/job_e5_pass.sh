@@ -29,9 +29,8 @@
 #   on the CPU) -> results/e5/var_<tag>.json and appends --var-file.
 #   qsub -l gpu=4 -l h_rt=5:00:00 -v E5_GPUS=4,E5_CALIB=1,E5_SCRIPT=e5_circuit.py,E5_TAG=full_bc64,E5_STUDENT=$PWD/ckpt/e1_bc64,E5_ARGS="run --norm rsqrt --refresh boot2 --depth 43 --S 2048 --steps 16" cluster/job_e5_pass.sh
 # E5_SELFTEST=0 skips the real-size matvec self-test (results/e5/selftest_gpu_<job>.json)
-# The node's cards hang at CUDA init (HANDOFF §11, §12: 06:00.0 and D8:00.0 since 2026-11-20), and SGE
-# cannot choose one: known-bad cards are skipped by bus id (E5_SKIP_BUS), the rest are checked in
-# parallel, and the first NG that pass are used. Ask for all four cards (`-l gpu=4`).
+# The node's cards hang at CUDA init now and then (HANDOFF §11, §12), and SGE cannot choose one: cards
+# in E5_SKIP_BUS are skipped by bus id, the rest are checked in parallel, and the first NG that pass are used.
 source ~/.bashrc
 set -uo pipefail
 export FHEDLM_ROOT=/groups/tjung/jzhao7/fhe-dlm
@@ -45,10 +44,10 @@ export PROBE_DEV=cpu      # the client's plaintext steps run on the CPU; the car
 mkdir -p results/e5 results/logs
 
 GOOD=""; GOODS=(); NG=${E5_GPUS:-1}
-# Cards that hang at CUDA init (job 1819905, 2026-11-25) are skipped by bus id; the rest are checked in
-# parallel with a hard kill, so a card that hangs in the driver cannot block the others. Ask for all
-# four cards (-l gpu=4) to be sure the working ones are among those assigned.
-SKIP_BUS=${E5_SKIP_BUS:-"06:00.0 D8:00.0"}
+# Cards listed in E5_SKIP_BUS (bus ids, e.g. "06:00.0 D8:00.0", which hung at CUDA init 2026-11-20..12-02
+# until a node reboot) are skipped; the rest are checked in parallel with a hard kill, so a card that
+# hangs in the driver cannot block the others. With known-bad cards, ask for all four (-l gpu=4).
+SKIP_BUS=${E5_SKIP_BUS:-}
 CHK=$(mktemp -d)
 for i in $(seq 0 $(( $(timeout -s KILL 60 nvidia-smi -L | wc -l) - 1 ))); do
   bus=$(timeout -s KILL 30 nvidia-smi -i "$i" --query-gpu=pci.bus_id --format=csv,noheader)

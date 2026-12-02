@@ -152,23 +152,16 @@ grep -v CRC_default $S/out.txt
   `fhedlm_*.o<id>` file. SGE copies the job script at `qsub`, but Python scripts are read when the
   job starts, so don't edit them while a job is queued.
 
-### GPU node health (as of 2026-11-25)
+### GPU node health (as of 2026-12-02)
 
-| Card (PCI bus) | State |
-|---|---|
-| `2F:00.0` | works |
-| `86:00.0` | works |
-| `06:00.0` | **hangs at CUDA init** since at least 2026-11-20 |
-| `D8:00.0` | **hangs at CUDA init** since at least 2026-11-20 |
-
-With 2 cards, only 1-GPU runs work. The fully encrypted circuit (depth 43, bootstraps) needs about
-22 GB per card on 4 cards; it has fit on 3, never on 2. The user has been asked to report this to
-CRC: "GPUs 06:00.0 and D8:00.0 hang at CUDA init, reproducible in jobs 1819824 and 1819905." Recheck
-any time with `qsub cluster/job_gpu_check.sh`: it requests all 4 cards and tests them in parallel
-with a hard kill. `cluster/job_e5_pass.sh` skips the bad cards by bus ID (`E5_SKIP_BUS`, default
-`"06:00.0 D8:00.0"`) and checks the rest in parallel, so **submit it with `-l gpu=4`**. Once the cards
-are repaired, pass `E5_SKIP_BUS=none` (any value that matches no bus). Card hangs have come and gone
-before (HANDOFF §11 and §12).
+All four cards (`06:00.0`, `2F:00.0`, `86:00.0`, `D8:00.0`) pass `cluster/job_gpu_check.sh` again
+(job 1854031, after a node reboot on 2026-12-02). `06:00.0` and `D8:00.0` hung at CUDA init from at
+least 2026-11-20 until then (jobs 1819824, 1819905, 1853682), and card hangs have come and gone before
+(HANDOFF §11 and §12). Run the check (`qsub cluster/job_gpu_check.sh`: all 4 cards in parallel, hard
+kill) whenever a job sits silent at its card check. If cards hang again, submit with
+`-v E5_SKIP_BUS="06:00.0 D8:00.0"` (bus ids to skip) and `-l gpu=4`, so the working cards are among
+those assigned. With 2 cards only 1-GPU runs work: the fully encrypted circuit needs about 22 GB per
+card on 4 cards (it has fit on 3, never on 2).
 
 ---
 
@@ -218,7 +211,7 @@ calibration bounds.
 
 Run all of these **on the CRC front end** from `/groups/tjung/jzhao7/fhe-dlm`, after `qstat -u jzhao7`.
 
-Fully encrypted, 4 GPUs. Blocked until the two bad cards are fixed; add `E5_SKIP_BUS=none` then:
+Fully encrypted, 4 GPUs:
 ```bash
 qsub -l gpu=4 -l h_rt=5:00:00 -v E5_GPUS=4,E5_CALIB=1,E5_SCRIPT=e5_circuit.py,E5_TAG=<tag>,E5_STUDENT=$PWD/ckpt/e1_bc64,E5_ARGS="run --norm rsqrt --refresh boot2 --depth 43 --n1 16 --gelu server --rotsum log --zfold --batch-enc 4 --infill 0.5 --steps 16 --restart-vm" cluster/job_e5_pass.sh
 ```
@@ -245,8 +238,7 @@ numpy circuit against torch. A dry run on the CPU toy ring needs the libcuda stu
 
 **2026-11-28 run.** At 256 tokens in plaintext, the MDLM teacher and both students missed the matched-diversity quality threshold at every tested budget below AR's 153.2 calls. Case Z tested the teacher through 256 calls. Screen a stronger teacher first. See [results](results/report_2026-11-29/RESULTS.md) and [HANDOFF §13](HANDOFF.md#13-matched-diversity-plaintext-decoding-at-256-tokens-2026-11-28) for the ratios and the historical-validation caveat.
 
-1. **Hardware.** Two of the four cards hang (§5). Nothing fully encrypted can run until CRC fixes
-   them. The user handles this; recheck with `cluster/job_gpu_check.sh`.
+1. **Hardware.** Fixed on 2026-12-02 (node reboot; all 4 cards pass). If cards hang again, see §5.
 2. **L = 256** (the real target; at L = 64 even the plaintext model's unconditional samples are
    degenerate, so every run is 50% infill). The circuit holds 64 tokens per ciphertext (slot =
    token·1024 + dim). L = 256 needs **attention across 4 ciphertexts**: each query ciphertext attends
