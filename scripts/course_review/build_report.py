@@ -145,8 +145,10 @@ CAPTION_TITLES = {
     'Figure 3': 'Polynomial gate error across the twelve ELF-B blocks',
     'Table 1': 'Gate placement, client exchanges and multiplicative depth',
     'Table 2': 'Communication, latency and error for one encrypted block',
-    'Table 3': 'Text quality after replacing the gate in block 1',
-    'Table 4': 'Quality and client exchanges for the thirteen all-block schedules',
+    'Table 3': 'Estimated time per block visit on two assumed network links',
+    'Table 4': 'Text quality after replacing the gate in block 1',
+    'Table 5': 'Quality and client exchanges for the thirteen all-block schedules',
+    'Table 6': 'Opening sentences generated from the same noise',
 }
 
 
@@ -244,6 +246,44 @@ q15lo, q15hi = rng(w2[('wlsr', 15)]); c15lo, c15hi = rng(w2[('cheb', 15)])
 quad_bad = [b + 1 for b, r in w2[('quad_fixed', 2)].items() if r['gate_err'] > 1]
 pr = P15['poly']; pe = P15['exact']; pc = P15['cached']
 
+# Time per block visit on two assumed links (round trip in s, bandwidth in Mbit/s); an estimate, not a measurement.
+LINKS = [(0.010, 1000), (0.100, 20)]
+net_s = lambda ex, mib, rtt, mbit: ex * rtt + mib * 2**20 * 8 / (mbit * 1e6)
+NETROWS = [('Client gate', '8,192', hw['exact']['visits'], exact_mib, val('exact', 'server_s')),
+           ('Client gate', '16,384', pe['visits'], pe['mib'], pe['server_s']),
+           ('Degree-15 gate', '16,384', pr['visits'], pr['mib'], pr['server_s'])]
+NET = [[net_s(e, m, *l) for l in LINKS] for _, _, e, m, _ in NETROWS]
+assert all(NET[2][i] < NET[1][i] and NET[2][i] > NET[0][i] for i in range(2))
+late_saved = ex_exact - 1488  # exchanges a late schedule removes per generation
+
+# Growth of the first-round error, read from the trace in Figure 2 (tt[i] is the error after round i + 1).
+tt = [v['point'] for v in tr[32, 'first']]
+per_round = lambda r0, r1: (tt[r1 - 1] / tt[r0 - 2]) ** (1 / (r1 - r0 + 1)) - 1
+grow_from = lambda r: tt[-1] / tt[r - 1]  # growth of an error present after round r, at the measured rates
+
+# Per-block degree-15 and degree-7 error with content-only fits (test 4).
+blk15, blk7 = fitrow(fits4, 'wlsr', 15), fitrow(fits4, 'wlsr', 7)
+lo15 = min(blk15, key=lambda b: blk15[b]['gate_err']); hi15 = max(blk15, key=lambda b: blk15[b]['gate_err'])
+
+# Saved texts from tests 2 and 4.
+def texts(name):
+    out = {}
+    for r in J(name)['rows']:
+        out.setdefault(r['seed'], {})[r['condition']] = r
+    return out
+T2, T4 = texts('elf_allblocks_v2.json'), texts('elf_allblocks_v4.json')
+first_sentence = lambda t: re.match(r'.+?[.!?](?=\s|$)', t.strip(), re.S).group(0)
+first_words = lambda t, n=24: ' '.join(t.split()[:n]) + ' …'
+def capwords(t, skip_openings=True):
+    # Capitalized words, mostly names; sentence and line openings are skipped in the reference text.
+    return {m.group(0) for m in re.finditer(r'\b[A-Z][a-z]+\b', t)
+            if not (skip_openings and re.search(r'(^|[.!?"“]\s*|\n\s*)$', t[:m.start()]))}
+def kept(arm):
+    fr = [len(capwords(d['exact']['text']) & capwords(d[arm]['text'], False)) / len(capwords(d['exact']['text']))
+          for d in T4.values() if capwords(d['exact']['text'])]
+    return sum(fr) / len(fr)
+KEPT = {a: kept(a) for a in ('s15_late', 's7_late', 's15_all')}
+
 
 def judge_pair(a):
     return a['ppl_ratio']['gpt'], a['ppl_ratio']['qwen']
@@ -258,7 +298,7 @@ every_err = [x['state_error']['point'] for v, a, x in ALL if a.endswith('_all')]
 pair = lambda a, n=2: f"{a['ppl_ratio']['gpt']['point']:.{n}f} and {a['ppl_ratio']['qwen']['point']:.{n}f}"
 ALLBLOCK_INTRO = ("Block 1 alone saves little, so I replaced the gate in all twelve blocks. I ran four tests on the full model, each on 32 fresh paired seeds with the pass rule fixed before generation. "
                   "They differ in calibration and schedule. Test 1 calibrates on every 16th position. Test 2 adds the 12 conditioning positions. Test 3 reuses the test-2 fits with two late degree-15 schedules. "
-                  "In test 4 the client evaluates the 12 conditioning positions exactly and the polynomial is fitted to content positions only (“split”). Table 4 lists all thirteen schedules.")
+                  "In test 4 the client evaluates the 12 conditioning positions exactly and the polynomial is fitted to content positions only (“split”). Table 5 lists all thirteen schedules.")
 ALLBLOCK_DISCUSSION = [
     f"Test 1 diverged. Its calibration saw only one of the 12 conditioning positions, and the gate inputs at the others exceed the fitted interval from the first round, by up to {diag1['exact_states']['max_ratio']:.2f} times. The server cannot clip under encryption, and a degree-15 polynomial grows quickly outside its interval: with degree 15 in every round, token agreement fell to {100 * A1['p15_all']['agreement']['point']:.0f}% and perplexity rose by {100 * (A1['p15_all']['ppl_ratio']['gpt']['point'] - 1):.0f}% (GPT-2) and {100 * (A1['p15_all']['ppl_ratio']['qwen']['point'] - 1):.0f}% (Qwen).",
     f"Test 2 covered the conditioning positions, which reduced out-of-range inputs to {A2['p15_all']['out_of_range_total']} of about {tot_inputs / 1e9:.0f} billion, but no schedule passed. Degree 7 in every round lowered perplexity by degenerating into repetitive text: entropy fell by {-A2['p7_all']['entropy_change']['point']:.2f} nats and repeated four-grams rose to {100 * A2['p7_all']['rep4']['point']:.0f}% from about 6%. Covering the conditioning tokens also widened the interval in {len(b_grew)} blocks, which cost accuracy on content positions: degree 7 in rounds 25–32 went from a GPT-2 ratio of {A1['p7_late']['ppl_ratio']['gpt']['point']:.2f} in test 1 to {A2['p7_late']['ppl_ratio']['gpt']['point']:.2f}.",
@@ -339,20 +379,27 @@ tab(['Design', 'Ring', 'Exchanges', 'Payload MiB', 'Server s', 'Encryption error
 cap('Table 2. Each design ran on four content positions, and the table reports medians over three inputs. Payload counts both directions. Ring-8,192 timings were measured alongside other jobs.')
 p(f"Table 2 gives the results. At ring degree 8,192 the quadratic gate removes one exchange and {100 * (1 - quad_mib / exact_mib):.0f}% of the bytes, but the block output then differs from the exact block by {100 * val('quadratic', 'plain_relative_error'):.1f}%. Caching the second branch keeps the exact gate and saves {100 * (1 - cached_mib / exact_mib):.0f}% of the bytes. Encryption itself adds very little error in every design. "
   f"The degree-15 gate needs ring degree 16,384. There it cuts the block error to {100 * pr['plain']:.1f}% with the same three exchanges, and uses {100 * (1 - pr['mib'] / pe['mib']):.0f}% fewer bytes and {100 * (1 - pr['server_s'] / pe['server_s']):.0f}% less server time than the client gate. Its {pr['mib']:.0f} MiB payload is {pr['mib'] / quad_mib:.1f} times the quadratic’s at ring degree 8,192, and the one-time evaluation keys grow from {f['key_bytes'] / 2**20:.0f} MiB to {P15['context_mib']:.0f} MiB. Higher degree buys accuracy with ciphertext size, not with exchanges.")
+tab(['Design', 'Ring', 'Exchanges', 'Payload MiB', 'Network s, nearby', 'Network s, slow', 'Server s'],
+    [[n, r, e, f'{m:.1f}', f'{a:.2f}', f'{b:.1f}', f'{sv:.0f}'] for (n, r, e, m, sv), (a, b) in zip(NETROWS, NET)],
+    [1.3, .7, .85, .9, 1.05, .95, .75])
+cap(f'Table 3. Network time is exchanges × round-trip time plus payload ÷ bandwidth. The links are assumed: nearby is a {1000 * LINKS[0][0]:.0f} ms round trip at {LINKS[0][1] / 1000:.0f} Gbit/s, slow is {1000 * LINKS[1][0]:.0f} ms at {LINKS[1][1]} Mbit/s. Payload and server time are the measured medians from Table 2.')
+p(f"Table 3 turns these measurements into an estimated time per block visit. At ring degree 16,384 the degree-15 gate is faster than the client gate on both links, but mostly because it sends fewer bytes: the saved round trip is worth {1000 * LINKS[0][0]:.0f} or {1000 * LINKS[1][0]:.0f} ms, while the smaller payload saves {NET[1][0] - NET[2][0] - LINKS[0][0]:.1f} or {NET[1][1] - NET[2][1] - LINKS[1][0]:.0f} s. Against the client gate at ring degree 8,192 it is slower on both links, because its larger ciphertexts take longer to send than one round trip takes. "
+  f"In every case the server’s CPU time, minutes per block, outweighs the network. A late schedule removes {late_saved} round trips per generation, about {late_saved * LINKS[0][0]:.0f} s on the nearby link and {late_saved * LINKS[1][0]:.0f} s on the slow one. The exchange savings therefore matter once the server is fast, and only if the larger ring does not cost more in bytes than the round trips save.")
 
 h2('4.3  Errors carry across denoising rounds')
 p('To measure compounding I applied the block-1 quadratic either in the first round only or in every round, with all other gates exact. Figure 2 traces the latent error round by round.')
 fig(d / 'elf_state_error.png', 6.2)
 cap('Figure 2. The curves show the mean relative latent error after each round on 48 seeds, with paired 95% intervals, on a logarithmic axis.')
-p(f"At 32 rounds the first-round change produced {100 * tr[32, 'first'][0]['point']:.2f}% latent error after that round. With no further change, the error grew to {ci(q[32, 'first']['relative_final_rms'])} at the final state, and {ci(q[32, 'first']['agreement'], 1, 100)}% of token positions matched the exact output. Applying the gate every round raised the final error to {ci(q[32, 'every']['relative_final_rms'])} and cut agreement to {ci(q[32, 'every']['agreement'], 1, 100)}%. Most of the growth happens in the last eight rounds, when the latent state commits to tokens. So the answer to the second question is yes: an error that is small in one pass is amplified by later passes.")
+p(f"At 32 rounds the first-round change produced {100 * tr[32, 'first'][0]['point']:.2f}% latent error after that round. With no further change, the error grew to {ci(q[32, 'first']['relative_final_rms'])} at the final state, and {ci(q[32, 'first']['agreement'], 1, 100)}% of token positions matched the exact output. Applying the gate every round raised the final error to {ci(q[32, 'every']['relative_final_rms'])} and cut agreement to {ci(q[32, 'every']['agreement'], 1, 100)}%. Most of the absolute growth happens in the last eight rounds, when the latent state commits to tokens. So the answer to the second question is yes: an error that is small in one pass is amplified by later passes.")
+p(f"The trace also shows how fast an error grows in each round. In rounds 2–8 the first-round error grows by about {100 * per_round(2, 8):.0f}% per round, in rounds 9–24 by about {100 * per_round(9, 24):.0f}% and in rounds 25–32 by about {100 * per_round(25, 32):.0f}%. The model is therefore not less sensitive late in generation; it is more sensitive. Late schedules pass because a late error has few rounds left to grow. At the measured rates, an error present after round 25 grows about {grow_from(25):.0f}-fold by round 32, while the first-round error grew about {round(grow_from(1), -2):,.0f}-fold. This reading assumes the growth rate does not depend on when an error enters, which holds while errors are small.")
 p('Agreement measures fidelity to one sampled text, not quality. At seed 811 the exact 32-round output begins “This design is the one we saw earlier in our recent review.” With the every-round gate it begins “This song is popular among the viewer and viewers.” Both are fluent openings of different documents.')
 
 h2('4.4  Text quality and the late block-1 schedule')
 tab(['K', 'Block-1 gate', 'GPT-2 PPL', 'GPT-2 ratio [95% CI]', 'Qwen ratio [95% CI]', 'Entropy', 'Repeat-4'],
     [[k, qlab[a], f"{q[k, a]['ppl']['point']:.1f}", ci(q[k, a]['ppl_ratio'], 3), ci(second[k, a]['ppl_ratio'], 3), f"{q[k, a]['entropy']['point']:.2f}", f"{100 * q[k, a]['rep4']['point']:.1f}%"] for k in (8, 32) for a in ('exact', 'first', 'every')],
     [.45, 1.2, .75, 1.45, 1.45, .65, .75])
-cap('Table 3. K is the number of denoising rounds, and each row covers 64 paired texts. Ratios divide perplexity by that of exact ELF-B at the same K. Entropy (nats) and Repeat-4, the fraction of repeated four-grams, use GPT-2 tokens.')
-p(f"Table 3 gives the judge scores. At 32 rounds both judges estimated about 4% higher perplexity for the every-round gate, with intervals that include no change (GPT-2 {ci(q[32, 'every']['ppl_ratio'], 3)}, Qwen {ci(second[32, 'every']['ppl_ratio'], 3)}), and entropy did not change. Neither judge found the text after a single first-round change worse. At eight rounds both judges scored the modified text as more predictable without a loss of entropy. The exact arm matches the published reference (perplexity {q[32, 'exact']['ppl']['point']:.1f} against 24.1).")
+cap('Table 4. K is the number of denoising rounds, and each row covers 64 paired texts. Ratios divide perplexity by that of exact ELF-B at the same K. Entropy (nats) and Repeat-4, the fraction of repeated four-grams, use GPT-2 tokens.')
+p(f"Table 4 gives the judge scores. At 32 rounds both judges estimated about 4% higher perplexity for the every-round gate, with intervals that include no change (GPT-2 {ci(q[32, 'every']['ppl_ratio'], 3)}, Qwen {ci(second[32, 'every']['ppl_ratio'], 3)}), and entropy did not change. Neither judge found the text after a single first-round change worse. At eight rounds both judges scored the modified text as more predictable without a loss of entropy. The exact arm matches the published reference (perplexity {q[32, 'exact']['ppl']['point']:.1f} against 24.1).")
 p(f"Because most of the divergence arises late, I then tested a schedule that keeps the exact gate in rounds 1–24 and uses the quadratic in rounds 25–32, on 32 fresh seeds. It passed: the perplexity ratio was {ci(hold['ppl_ratios']['gpt'], 3)} under GPT-2 Large and {ci(hold['ppl_ratios']['qwen'], 3)} under Qwen, the entropy change was {ci(hold['entropy_change'], 3)} nats, and {100 * hold['agreement']['point']:.1f}% of tokens matched the exact output. In block 1 alone, however, this saves only 8 of 128 exchanges.")
 
 h2('4.5  Fitting a server gate for every block')
@@ -370,14 +417,25 @@ for v in VERS:
         rows.append([v[1], armlab[arm], f"{a['exchanges']:,}", ci(g, 2), ci(w, 2), ci(a['entropy_change'], 2), f"{100 * a['agreement']['point']:.0f}%", 'pass' if a['passed_all'] else 'fail'])
 tab(['Test', 'Server gate in all 12 blocks', 'Exch.', 'GPT-2 ratio [95% CI]', 'Qwen ratio [95% CI]', 'Entropy change', 'Token match', 'Result'], rows,
     [.42, 1.5, .62, 1.02, 1.02, 1.06, .5, .48], size=7.6)
-cap(f"Table 4. Each test uses 32 fresh paired seeds against exact ELF-B. Exch. is client exchanges per generation; exact ELF-B needs {ex_exact:,} (4 per block, 12 blocks, 32 rounds, plus the decoder call). In the “split” schedules the client evaluates the 12 conditioning positions exactly.")
+cap(f"Table 5. Each test uses 32 fresh paired seeds against exact ELF-B. Exch. is client exchanges per generation; exact ELF-B needs {ex_exact:,} (4 per block, 12 blocks, 32 rounds, plus the decoder call). In the “split” schedules the client evaluates the 12 conditioning positions exactly.")
 for para in ALLBLOCK_DISCUSSION:
     p(para)
+EX = [('Test 4, seed 2303', 'Exact', T4[2303]['exact'], first_sentence)] + \
+     [('', f"{armlab[a].replace(', split', '')} ({'pass' if ab['v4']['arms'][a]['passed_all'] else 'fail'})", T4[2303][a], first_sentence) for a in ('s15_late', 's7_late', 's15_all')] + \
+     [('Test 2, seed 2104', 'Exact', T2[2104]['exact'], first_words), ('', 'Degree 7, rounds 1–32 (fail)', T2[2104]['p7_all'], first_words)]
+p("Table 6 shows what these scores look like to a reader. In the passing late schedules the text keeps the exact output’s topic and sentence structure and changes individual words. With degree 15 in every round the opening still resembles the exact text, but the company and the claim change, and only "
+  f"{100 * T4[2303]['s15_all']['agreement']:.0f}% of the token positions match; in seeds 2301, 2302 and 2304 it starts a different document from the first sentence. Degree 7 in every round shows how a judge can be fooled: it repeats a few words, which both judges find predictable (perplexity ratios {pair(A2['p7_all'])}), and only the entropy test catches it.")
+tab(['Seed', 'Schedule', 'Generated text', 'Token match'],
+    [[sd, lb, fn(r['text']), f"{100 * r['agreement']:.0f}%"] for sd, lb, r, fn in EX], [1.0, 1.45, 3.4, .65], size=8.2)
+cap('Table 6. Test-4 schedules evaluate the 12 conditioning positions on the client. Each text has 1,024 positions; token match is over the whole text.')
+p(f"The excerpts also show a risk that fluency scores miss. The passing degree-15 schedule changed the person’s name in the first sentence of seed 2303. Over the 32 test-4 seeds, on average {100 * KEPT['s15_late']:.0f}% of the capitalized words in each exact text (excluding sentence openings; mostly names) also appear in the degree-15 late output, {100 * KEPT['s7_late']:.0f}% in the degree-7 late output and {100 * KEPT['s15_all']:.0f}% with degree 15 in every round.")
 
 # ---------------------------------------------------------------- 5 conclusion
 h('5  Conclusion and Future Work')
 p(f"Moving the SwiGLU gate to the server saves one of four client exchanges per encrypted ELF-B block, and a weighted degree-15 polynomial keeps the block error below 1%, at the cost of a larger CKKS ring. Whether that saving holds during generation depends on when the polynomial is used. A gate error introduced only in round 1 grows to {100*q[32,'first']['relative_final_rms']['point']:.0f}% of the latent norm by round 32, every schedule that used polynomial gates in all rounds failed the quality test, and {WORD[len(passing)]} schedules confined to rounds 25–32 passed, cutting client exchanges per generation from {ex_exact:,} to {best[2]['exchanges']:,}. The conditioning tokens decided several of these outcomes: the polynomial must either cover their large activations or leave them to the client, which costs no extra exchange.")
-p(f"The quality results come from plaintext simulation of the full model and the encrypted runs cover a single block, so the next step is an encrypted multi-block pass on GPU with server-side attention and packed positions, which would measure the projected savings directly. Other directions are using the polynomial in earlier rounds, through per-round error budgets or training with a penalty on large activations; reducing the {P15['context_mib']:.0f} MiB key context and {pr['mib']:.0f} MiB per-block payload; and evaluating prompted continuation with human judgments. Finally, since the judges accept diverged samples, an encrypted DLM might aim for distributional rather than sample-level fidelity.")
+p(f"The saving is modest. The passing schedules remove {late_saved} of {ex_exact:,} exchanges, and with the measured CPU costs the server’s computation takes far longer than those round trips; against the smaller ring, the larger degree-15 ciphertexts also cost more transfer time than the round trips save (Table 3). Round trips become the cost that matters only once the server is fast, so the next step is an encrypted multi-block pass on GPU with server-side attention and packed positions, which would measure the savings directly; the quality results here come from plaintext simulation of the full model, and the encrypted runs cover a single block. Reducing the {P15['context_mib']:.0f} MiB key context and the {pr['mib']:.0f} MiB per-block payload would help the same comparison.")
+p(f"Three questions about the error dynamics remain. First, the growth rates in Section 4.3 come from one perturbation made in round 1; changing a single middle or late round and following its error would test directly whether late rounds are safe only because few rounds remain. Second, the polynomial error varies by block: with content-only fits it ranges from {100 * blk15[lo15]['gate_err']:.1f}% in block {lo15 + 1} to {100 * blk15[hi15]['gate_err']:.1f}% in block {hi15 + 1} at degree 15, and from {100 * min(r['gate_err'] for r in blk7.values()):.0f}% to {100 * max(r['gate_err'] for r in blk7.values()):.0f}% at degree 7. A schedule that starts the polynomial earlier in the accurate blocks and keeps the client gate longer in the others might save more exchanges than one schedule for all blocks. Third, ELF-B is one model. Compounding should also appear in other continuous diffusion models such as Diffusion-LM, which pass a latent state between rounds. Masked models such as MDLM and LLaDA choose tokens between rounds, so the client takes part in every round anyway, and whether late rounds are also the safe ones there is open.")
+p("All texts in this study are unconditional, and the change of a name in Table 6 shows that a fluent passage can still lose a detail. Prompted generation, for example a story prompt that names a character, would test whether a schedule keeps the details a user asked for. Since the judges accept diverged samples, an encrypted DLM might also aim for distributional rather than sample-level fidelity.")
 p('Code, test protocols and generated texts are in Reproduction.zip.')
 
 # ---------------------------------------------------------------- references
