@@ -89,7 +89,7 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
   const s = pres.addSlide(); s.background = { color: BG };
   s.addText('Client-Assisted Encrypted Inference for Diffusion Language Models', { x: X0, y: 2.45, w: 11.5, h: 1.6, fontFace: FONT, fontSize: 40, bold: true, color: INK, margin: 0, valign: 'top', isTextBox: true });
   s.addText('How much must the client help, and does the approximation error compound across rounds?', { x: X0, y: 4.15, w: 11.5, h: 0.5, fontFace: FONT, fontSize: 18, color: MUTED, margin: 0, isTextBox: true });
-  s.addText('Jenna Zhao · University of Notre Dame · December 1, 2026', { x: X0, y: 6.6, w: W, h: 0.3, fontFace: FONT, fontSize: 12, color: MUTED, margin: 0, isTextBox: true });
+  s.addText('Jenna Zhao · University of Notre Dame · Updated December 11, 2026', { x: X0, y: 6.6, w: W, h: 0.3, fontFace: FONT, fontSize: 12, color: MUTED, margin: 0, isTextBox: true });
   s.addNotes('About 15 seconds. In September I proposed running a diffusion language model on encrypted text and measuring how little the user\'s device has to help. This talk reports what worked, what broke, and what that says about the two questions I asked.');
 }
 
@@ -137,7 +137,7 @@ function note(s, text, y, { color = INK, size = 16, bold = false, h = 0.6 } = {}
 // ---------------------------------------------------------------- 5 approach
 {
   const s = content('3 · Research approach', 'Gate placement and client exchanges per block',
-    'About 60 seconds. The server computes every learned matrix product on ciphertexts. The client handles normalization and attention after decryption. The four designs differ only in the feed-forward gate. The client gate is the naive baseline from my proposal: the client computes the nonlinearity. Caching keeps the gate exact but sends less data. The polynomial gates let the server do the gate and the output projection in one request, saving one of four exchanges. Higher degree means lower error but more depth. Every design re-encrypts at each exchange, so no bootstrapping. The per-block fits weight the error by b squared, because SiLU of a is multiplied by b, and a small penalty keeps the polynomial bounded on its interval.');
+    'About 60 seconds. The server computes every learned matrix product on ciphertexts; the client handles normalization and attention after decryption. The four designs differ only in the feed-forward gate, SiLU of a times b. In the client gate, the naive baseline from my proposal, the server sends both a and b to the client, which computes the gate exactly and sends the product back. The cached branch sends only a: the client returns SiLU of a, and the server multiplies it by b, which it kept encrypted. That is still exact and still four exchanges, but it sends about 15 percent less data, at the cost of one encrypted multiplication. Only the polynomial gates save an exchange: the server approximates SiLU itself and applies the down projection in the same request, so three exchanges instead of four. Higher degree means lower error but more depth. Every design re-encrypts at each exchange, so none needs bootstrapping.');
   table(s, ['Design', 'Who computes SiLU(a)·b', 'Exchanges per block', 'Gate depth'], [
     ['Client gate (naive baseline)', 'Client, exactly', '4', '0'],
     ['Cached branch', 'Client returns SiLU(a); server multiplies by b', '4', '1'],

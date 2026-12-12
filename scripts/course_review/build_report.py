@@ -317,7 +317,7 @@ ALLBLOCK_DISCUSSION.append(
 
 # ---------------------------------------------------------------- title + abstract
 doc.add_paragraph('Client assistance for encrypted diffusion language models', 'Title')
-p('Jenna Zhao  ·  University of Notre Dame  ·  November 30, 2026')
+p('Jenna Zhao  ·  University of Notre Dame  ·  Updated December 11, 2026')
 h2('Abstract')
 p("A server that runs a language model on CKKS-encrypted text can evaluate linear layers, but each nonlinearity must either be approximated by a polynomial or sent back to the client, which costs a round trip. "
   "I study this choice for the SwiGLU gate of ELF-B, a 105M-parameter continuous diffusion language model in which errors can carry from one denoising round to the next. "
